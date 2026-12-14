@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5B4BDB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Math Prep 1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Math Quest — Preparatory 1</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F4F2FF;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#1E1B4B;min-height:100vh;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;color:#1E1B4B}
+header{min-height:68px;display:flex;align-items:center;justify-content:space-between;padding:8px 28px;background:#fff;border-bottom:2px solid #E2DEFA;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-size:26px;font-weight:800}
+.logo{width:42px;height:42px;border-radius:12px;background:#5B4BDB;color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;line-height:1;flex:none}
+.muted{color:#585483;font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:28px}
+h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:800}
+h2{margin:30px 0 4px;font-size:24px;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .ub{color:#fff;border-radius:99px;padding:2px 14px;font-size:16px}
+.sub{margin:6px 0 0;font-size:18px;color:#585483;font-weight:600}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin:14px 0}
+.card{border:2px solid #E2DEFA;background:#fff;border-radius:22px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;min-width:0}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(60,40,160,.12)}
+.band{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#fff;gap:8px}
+.band .sym{font-size:34px;font-weight:800;line-height:1;white-space:nowrap}
+.band .t{background:rgba(255,255,255,.25);border-radius:99px;padding:3px 11px;font-weight:800;font-size:14px;white-space:nowrap}
+.cbody{padding:14px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ctitle{font-size:19px;font-weight:800;line-height:1.15}
+.cdesc{font-size:14px;color:#585483;font-weight:600;line-height:1.3}
+.review{margin-top:26px}
+.review .card{max-width:420px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.pill{border:2px solid #E2DEFA;background:#fff;border-radius:99px;padding:8px 16px;font-size:17px;font-weight:800}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dot{width:13px;height:13px;border-radius:50%;background:#E2DEFA}
+.dot.done{background:#22B07D}.dot.cur{background:#5B4BDB;transform:scale(1.25)}
+.score{font-size:20px;font-weight:800;background:#FFF4D6;border-radius:99px;padding:5px 14px;white-space:nowrap}
+.qcard{background:#fff;border:2px solid #E2DEFA;border-radius:26px;padding:24px 28px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.tag{align-self:flex-start;border-radius:99px;padding:3px 14px;font-weight:800;font-size:14px;color:#fff;max-width:100%}
+.qt{font-size:24px;font-weight:700;line-height:1.35;margin:0;overflow-wrap:anywhere}
+.big{font-size:clamp(26px,5.4vw,46px);font-weight:800;text-align:center;background:#F4F2FF;border-radius:20px;padding:16px 10px;line-height:1.5;overflow-wrap:anywhere;max-width:100%}
+.big.small{font-size:clamp(20px,4vw,30px)}
+.big .eq{color:#E5484D}
+.fig{display:block;margin:0 auto;width:100%;max-width:300px;height:auto;background:#fff;border:2px solid #E2DEFA;border-radius:16px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.1;font-size:.82em}
+.fr b{font-weight:800;padding:0 4px;border-bottom:2px solid currentColor}
+.fr i{font-style:normal;font-weight:800;padding:0 4px}
+.big i,.qt i,.opt i{font-style:italic}
+.fr i{font-style:normal}
+.tb{border-collapse:collapse;margin:0 auto;font-size:.6em;max-width:100%}
+.tb th,.tb td{border:2px solid #CFC9F5;padding:6px 12px;background:#fff}
+.tb th{background:#EAE6FF}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts.c1{grid-template-columns:1fr}
+.opts.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{min-height:70px;border:3px solid #E2DEFA;background:#fff;border-radius:18px;font-size:24px;font-weight:800;padding:8px 10px;transition:transform .1s;line-height:1.3;overflow-wrap:anywhere;min-width:0}
+.opt:hover:not(:disabled){border-color:#5B4BDB;transform:translateY(-2px)}
+.opt.right{background:#DDF7EC;border-color:#22B07D}
+.opt.wrong{background:#FFE4E4;border-color:#E5484D;animation:shake .35s;opacity:.7}
+.opt:disabled{cursor:default}
+.feedback{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.msg{font-size:24px;font-weight:800}
+.msg.ok{color:#16895F}.msg.no{color:#C93338}
+.hint{background:#FFF8E5;border:2px dashed #F2C14E;border-radius:16px;padding:12px 16px;font-size:18px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.hint.why{background:#EAF8F2;border-color:#7ED3B2}
+.hint b{font-weight:800}
+.go{border:0;background:#5B4BDB;color:#fff;border-radius:99px;font-size:21px;font-weight:800;padding:12px 32px;min-height:54px}
+.go:hover{background:#4A3BC4}
+.end{text-align:center;padding:36px 0}
+.end h1{font-size:clamp(34px,8vw,52px)}
+.stars{font-size:60px;letter-spacing:6px;margin:12px 0}
+.endbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.ghost{border:2px solid #E2DEFA;background:#fff;border-radius:99px;font-size:21px;font-weight:800;padding:12px 28px;min-height:54px}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .3s ease-out}
+@media (max-width:720px){
+  header{padding:6px 14px;min-height:56px}
+  .brand b{font-size:20px}.logo{width:34px;height:34px;font-size:19px}
+  .muted{font-size:13px;text-align:right}
+  main{padding:16px 12px}
+  h2{font-size:20px}
+  .units{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .band{height:56px;padding:0 12px}.band .sym{font-size:26px}.band .t{font-size:12px;padding:2px 8px}
+  .cbody{padding:10px 12px 14px}.ctitle{font-size:16px}.cdesc{font-size:12.5px}
+  .qcard{padding:16px 14px;border-radius:20px;gap:14px}
+  .qt{font-size:19px}
+  .opt{font-size:20px;min-height:62px;border-radius:14px}
+  .score{font-size:16px;padding:4px 10px}.pill{font-size:15px;padding:6px 12px}
+  .hint{font-size:16px}.msg{font-size:20px}
+  .tb{font-size:.7em}.tb th,.tb td{padding:4px 7px}
+  .dot{width:10px;height:10px}
+  .top{gap:8px}
+}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">∑</div><b>Math Quest</b></div>
+  <div class="muted">Preparatory 1 · First Term</div>
+</header>
+<main id="app"></main>
+<script>
+// ---------- helpers ----------
+function R(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function one(a){return a[R(0,a.length-1)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function fx(v){return +(+v).toFixed(8)}
+function F(v){v=fx(v);var neg=v<0;v=Math.abs(v);var s=String(v);if(s.indexOf('e')>=0)s=v.toFixed(8).replace(/\.?0+$/,'');var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return(neg?'−':'')+p.join('.')}
+function P(v){return v<0?'('+F(v)+')':F(v)}
+function dpOf(v){var s=String(fx(v));return s.indexOf('.')<0?0:s.split('.')[1].length}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t}return a}
+function sample(arr,n){return shuffle(arr).slice(0,n)}
+function plain(h){return String(h).replace(/<span class="fr"><b>([^<]*)<\/b><i>([^<]*)<\/i><\/span>/g,' $1/$2 ').replace(/<sup>([^<]*)<\/sup>/g,'^$1').replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').trim()}
+function fr(n,d){return '<span class="fr"><b>'+n+'</b><i>'+d+'</i></span>'}
+// fractions: simplified, improper form / mixed form
+function Qs(n,d){if(d<0){n=-n;d=-d}var g=gcd(n,d)||1;n/=g;d/=g;if(d===1)return F(n);return(n<0?'−':'')+fr(Math.abs(n),d)}
+function Qm(n,d){if(d<0){n=-n;d=-d}var g=gcd(n,d)||1;n/=g;d/=g;if(d===1)return F(n);var a=Math.abs(n),w=Math.floor(a/d),r=a%d;return(n<0?'−':'')+(w?w:'')+fr(r?r:a,r?d:d).replace(/^$/,'')}
+function Qraw(n,d){return(n<0?'−':'')+(d===1?String(Math.abs(n)):fr(Math.abs(n),d))}
+function QP(n,d){return n<0?'('+Qraw(n,d)+')':Qraw(n,d)}
+function Qmix(w,n,d){return w+fr(n,d)}
+function setStr(a){a=a.slice().sort(function(x,y){return x-y});return a.length?'{'+a.join(', ')+'}':'{ }'}
+function sup(x,p){return x+'<sup>'+p+'</sup>'}
+function T(c,v){if(v==='')return F(c);if(c===1)return v;if(c===-1)return '−'+v;return F(c)+v}
+function alg(parts){var s='',first=true;parts.forEach(function(p){var c=p[0],v=p[1];if(c===0)return;if(first){s+=T(c,v);first=false}else{s+=(c<0?' − ':' + ')+T(Math.abs(c),v)}});return s||'0'}
+function vx(s){return '<i>'+s+'</i>'}
+function fmtv(c){return typeof c==='number'?F(c):String(c)}
+// MC: t=question, big=display, ans, cands=wrong options, hint (no answer!), why (full solution), v=meta for the checker
+function MC(t,big,ans,cands,hint,why,v,ex){
+  ex=ex||{};
+  var a=fmtv(ans),seen={},o=[a];seen[plain(a)]=1;
+  function add(c,auto){if(typeof c==='number'&&(!isFinite(c)||(auto&&ex.nonneg&&c<0)))return;var s=fmtv(c),k=plain(s);if(/undefined|NaN|Infinity/.test(s))return;if(!seen[k]&&o.length<(ex.max||4)){seen[k]=1;o.push(s)}}
+  cands.forEach(function(c){add(c,false)});
+  if(typeof ans==='number'){var st=Math.pow(10,-dpOf(ans)),k=1;while(o.length<(ex.max||4)&&k<40){add(fx(ans+st*k),true);add(fx(ans-st*k),true);k++}}
+  if(o.length<(ex.two?2:3))return null;
+  return {t:t,big:big,a:a,opts:shuffle(o),hint:hint,why:why,v:v,fig:ex.fig||'',small:ex.small||0};
+}
+// ---------- figures ----------
+function planeSVG(pts){var s=20,o=110,h='<svg viewBox="0 0 220 220" class="fig" role="img" aria-label="coordinate plane">',i;
+  for(i=-5;i<=5;i++){h+='<line x1="'+(o+i*s)+'" y1="10" x2="'+(o+i*s)+'" y2="210" stroke="#E2DEFA"/><line x1="10" y1="'+(o+i*s)+'" x2="210" y2="'+(o+i*s)+'" stroke="#E2DEFA"/>';
+    if(i!==0){h+='<text x="'+(o+i*s)+'" y="123" font-size="9" text-anchor="middle" fill="#585483">'+(i<0?'−':'')+Math.abs(i)+'</text><text x="'+(o-4)+'" y="'+(o-i*s+3)+'" font-size="9" text-anchor="end" fill="#585483">'+(i<0?'−':'')+Math.abs(i)+'</text>'}}
+  h+='<line x1="6" y1="110" x2="214" y2="110" stroke="#1E1B4B" stroke-width="2"/><line x1="110" y1="214" x2="110" y2="6" stroke="#1E1B4B" stroke-width="2"/><text x="212" y="104" font-size="11" font-weight="700" text-anchor="end" fill="#1E1B4B">x</text><text x="116" y="14" font-size="11" font-weight="700" fill="#1E1B4B">y</text>';
+  pts.forEach(function(p){h+='<circle cx="'+(o+p.x*s)+'" cy="'+(o-p.y*s)+'" r="5" fill="#E5484D"/><text x="'+(o+p.x*s+7)+'" y="'+(o-p.y*s-7)+'" font-size="14" font-weight="800" fill="#E5484D">'+p.l+'</text>'});
+  return h+'</svg>'}
+function pieSVG(secs){var cx=110,cy=110,r=100,a0=-90,h='<svg viewBox="0 0 220 220" class="fig" role="img" aria-label="pie chart">';
+  secs.forEach(function(s){var a1=a0+s.deg,x0=cx+r*Math.cos(a0*Math.PI/180),y0=cy+r*Math.sin(a0*Math.PI/180),x1=cx+r*Math.cos(a1*Math.PI/180),y1=cy+r*Math.sin(a1*Math.PI/180);
+    h+='<path d="M'+cx+','+cy+' L'+x0.toFixed(1)+','+y0.toFixed(1)+' A'+r+','+r+' 0 '+(s.deg>180?1:0)+' 1 '+x1.toFixed(1)+','+y1.toFixed(1)+' Z" fill="'+s.col+'" stroke="#fff" stroke-width="2"/>';
+    var m=(a0+a1)/2*Math.PI/180,tx=cx+r*.64*Math.cos(m),ty=cy+r*.64*Math.sin(m);
+    h+='<text x="'+tx.toFixed(1)+'" y="'+(ty-1).toFixed(1)+'" font-size="11" font-weight="800" text-anchor="middle" fill="#1E1B4B">'+s.n+'</text><text x="'+tx.toFixed(1)+'" y="'+(ty+11).toFixed(1)+'" font-size="11" font-weight="700" text-anchor="middle" fill="#1E1B4B">'+s.deg+'°</text>';a0=a1});
+  return h+'</svg>'}
+
+// =====================================================================
+// UNIT 1 — Numbers and Their Operations
+// =====================================================================
+// ---- 1-1 Proportion
+var L11=[
+function isProp(){
+  var a=R(2,9),b=R(a+1,16),k=R(2,5),c=a*k,d=b*k;if(Math.random()<.5)d+=one([-2,-1,1,2]);
+  var ok=a*d===b*c,ans=ok?'Yes, it is a proportion':'No, it is not';
+  return MC('Do these two ratios form a proportion?',fr(a,b)+' <span class="eq">=?</span> '+fr(c,d),ans,[ok?'No, it is not':'Yes, it is a proportion'],
+    'Cross multiply: find <b>'+a+' × '+d+'</b> and <b>'+b+' × '+c+'</b> and compare them. A proportion needs the two products to be equal.',
+    a+' × '+d+' = '+(a*d)+' and '+b+' × '+c+' = '+(b*c)+(ok?'. The products are equal, so it is a proportion.':'. The products are different, so it is not a proportion.'),
+    {k:'isProp',a:a,b:b,c:c,d:d,out:ans},{two:1});
+},
+function missing(){
+  var p=R(1,6),q=R(2,9);if(gcd(p,q)!==1)return null;var k1=R(1,6),k2=R(1,9);if(k1===k2)return null;
+  var a=p*k1,b=q*k1,c=p*k2,d=q*k2,vals=[a,b,c,d],pos=R(0,3),x=vals[pos],sh=vals.map(function(v,i){return i===pos?vx('x'):v});
+  var u,v,w;if(pos===0){u=b;v=c;w=d}else if(pos===1){u=a;v=d;w=c}else if(pos===2){u=a;v=d;w=b}else{u=b;v=c;w=a}
+  var cands=[u*v,u+v-w,x+1,x-1,Math.abs(u-w)+v];
+  return MC('Find the value of x:',fr(sh[0],sh[1])+' = '+fr(sh[2],sh[3]),x,cands,
+    'Cross multiply (first × last = middle × middle), then divide both sides by the number that is multiplied by <b>x</b>.',
+    sh[0]+' × '+sh[3]+' = '+sh[1]+' × '+sh[2]+', so x = '+u+' × '+v+' ÷ '+w+' = <b>'+x+'</b>.',
+    {k:'missing',vals:vals,pos:pos,out:F(x)});
+},
+function meansExt(){
+  var p=R(1,6),q=R(2,9);if(gcd(p,q)!==1||p===q)return null;var k1=R(1,5),k2=R(2,7);if(k1===k2)return null;
+  var a=p*k1,b=q*k1,c=p*k2,d=q*k2,ask=one(['means','extremes']),ans=ask==='means'?b+' and '+c:a+' and '+d;
+  return MC('In this proportion, which two numbers are the '+ask+'?',a+' : '+b+' = '+c+' : '+d,ans,[ask==='means'?a+' and '+d:b+' and '+c,a+' and '+b,c+' and '+d,a+' and '+c],
+    'In <b>a : b = c : d</b>, the numbers at the two ends are the <b>extremes</b> and the two numbers in the middle are the <b>means</b>.',
+    'In '+a+' : '+b+' = '+c+' : '+d+', the extremes are '+a+' and '+d+', and the means are '+b+' and '+c+'.',
+    {k:'meansExt',vals:[a,b,c,d],ask:ask,out:ans});
+},
+function story(){
+  var s=R(0,2),t,ans,cands,why,meta;
+  if(s===0){var it=one([['books',3],['notebooks',4],['pens',5],['cakes',6]]),u=one([12,15,18,20,24,25,30,35]),m=R(2,6),P0=it[1]*u,n=it[1]*m;ans=u*n;
+    t='The price of '+it[1]+' '+it[0]+' is '+P0+' LE. How much do '+n+' '+it[0]+' cost?';cands=[u*m,P0+n-it[1],P0*n,ans+u,ans-u].map(function(x){return F(x)+' LE'});ans=F(ans)+' LE';
+    why=it[1]+'/'+P0+' = '+n+'/x → x = '+n+' × '+P0+' ÷ '+it[1]+' = <b>'+ans+'</b>.';meta={k:'story1',c0:it[1],P0:P0,n:n,out:ans}}
+  else if(s===1){var sp=one([40,45,50,60,75,80,90]),h=R(2,5),h2=R(6,12),D=sp*h,D2=sp*h2;ans=h2;
+    t='A car covers '+F(D)+' km in '+h+' hours. At the same rate, how many hours does it need to cover '+F(D2)+' km?';cands=[D2-D+h,sp,h2*2,h2+h,h2-1].map(function(x){return F(x)+' hours'});ans=h2+' hours';
+    why=F(D)+'/'+h+' = '+F(D2)+'/x → x = '+h+' × '+F(D2)+' ÷ '+F(D)+' = <b>'+ans+'</b>.';meta={k:'story2',D:D,h:h,D2:D2,out:ans}}
+  else{var m1=one([5,10,15,20]),m2=one([4,8,12,16,24,30,35]);if(m1===m2)return null;var e1=6*m1,e2=6*m2;ans=m2;
+    t='The weight of a body on Earth is '+e1+' newtons and on the Moon it is '+m1+' newtons. What is the Moon weight of another body that weighs '+e2+' newtons on Earth?';cands=[e2-e1+m1,e2-m1,m2*2,e2/2].map(function(x){return F(x)+' newtons'});ans=m2+' newtons';
+    why=m1+'/'+e1+' = x/'+e2+' → x = '+m1+' × '+e2+' ÷ '+e1+' = <b>'+ans+'</b>.';meta={k:'story3',e1:e1,m1:m1,e2:e2,out:ans}}
+  return MC(t,'',ans,cands,'Write the proportion with <b>x</b> for the unknown (keep the same quantity on top), cross multiply, then divide.',why,meta,{small:1});
+},
+function tableProp(){
+  var yes=Math.random()<.5,k=R(2,9),b=yes?0:one([3,5,8,10]),s=one([1,1,2,5]),xs=[s,2*s,3*s,4*s],ys=xs.map(function(x){return k*x+b}),w=one([['Time (s)','Distance (m)'],['Pies','Price (LE)'],['Hours','Pay (LE)'],['Books','Cost (LE)']]);
+  var tb='<table class="tb"><tr><th>'+w[0]+'</th>'+xs.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr><tr><th>'+w[1]+'</th>'+ys.map(function(y){return '<td>'+y+'</td>'}).join('')+'</tr></table>';
+  var ans=yes?'Yes, proportional':'No, not proportional';
+  return MC('Is the bottom row proportional to the top row?',tb,ans,[yes?'No, not proportional':'Yes, proportional'],
+    'Divide each number in the bottom row by the number above it. If you always get the <b>same</b> result, the relation is proportional (its graph is a straight line through the origin).',
+    'The ratios are '+ys.map(function(y,i){return F(fx(y/xs[i]))}).join(', ')+(yes?': always the same, so it is proportional.':': they are not all the same, so it is not proportional.'),
+    {k:'tableProp',xs:xs,ys:ys,out:ans},{two:1,small:1});
+}];
+
+// ---- 1-2 Applications of Ratio and Proportion
+var L12=[
+function scaleReal(){
+  var N=one([100000,200000,250000,500000,600000,1000000]),cm=R(10,120)/10,km=fx(cm*N/100000);
+  return MC('On a map the scale is 1 : '+F(N)+'. Two towns are '+F(cm)+' cm apart on the map. What is their real distance in kilometres?','',F(km)+' km',
+    [F(fx(km*10))+' km',F(fx(km/10))+' km',F(fx(km*100))+' km',F(fx(km*2))+' km'],
+    'Real distance = map distance × '+F(N)+' (this gives <b>centimetres</b>). Then change centimetres to kilometres by dividing by 100,000.',
+    F(cm)+' × '+F(N)+' = '+F(fx(cm*N))+' cm, and ÷ 100,000 gives <b>'+F(km)+' km</b>.',{k:'scaleReal',N:N,cm:cm,out:F(km)+' km'},{small:1});
+},
+function scaleRatio(){
+  var d=one([2,4,5,10,20,25]),k=one([20,40,50,100,200,300,400,500,1000]);if(d*k%100!==0)return null;var real=d*k/100;
+  return MC('A drawing is '+d+' cm long and shows an object whose real length is '+F(real)+' m. What is the scale of the drawing?','','1 : '+F(k),
+    ['1 : '+F(k*10),'1 : '+F(k/10),'1 : '+F(fx(real/d)),'1 : '+F(k*100)],
+    'Use the same unit for both lengths (change metres to centimetres). Then scale = length in the drawing ÷ real length.',
+    F(real)+' m = '+F(real*100)+' cm, so the scale is '+d+' : '+F(real*100)+' = <b>1 : '+F(k)+'</b>.',{k:'scaleRatio',d:d,real:real,out:'1 : '+F(k)},{small:1});
+},
+function scaleDraw(){
+  var k=one([100,200,500,1000,2000,5000,10000]),cm=one([0.5,0.9,1.2,1.5,2.5,3.6,4.5,6]),real=fx(cm*k/100);
+  return MC('The scale of a drawing is 1 : '+F(k)+'. The real length is '+F(real)+' m. What is the length in the drawing, in centimetres?','',F(cm)+' cm',
+    [F(fx(cm*10))+' cm',F(fx(cm/10))+' cm',F(fx(cm*100))+' cm',F(fx(cm*2))+' cm'],
+    'Change the real length to centimetres first, then divide it by '+F(k)+' (the drawing is '+F(k)+' times smaller than reality).',
+    F(real)+' m = '+F(real*100)+' cm, and '+F(real*100)+' ÷ '+F(k)+' = <b>'+F(cm)+' cm</b>.',{k:'scaleDraw',k1:k,real:real,out:F(cm)+' cm'},{small:1});
+},
+function propDiv(){
+  var n=one([2,2,3]),parts=[],tries=0;while(parts.length<n&&tries++<50){var x=R(1,7);if(parts.indexOf(x)<0)parts.push(x)}if(parts.length<n)return null;
+  var sum=parts.reduce(function(a,b){return a+b},0),unit=one([50,100,150,200,250,300,400,500]),total=sum*unit,j=R(0,n-1),nm=sample(['Ali','Mona','Sara','Omar','Hana','Zein'],n);
+  var ans=parts[j]*unit,ratio=parts.join(' : ');
+  var t='An amount of '+F(total)+' LE is shared between '+nm.join(n===2?' and ':', ').replace(/, ([^,]*)$/,' and $1')+' in the ratio '+ratio+'. How much does '+nm[j]+' get?';
+  return MC(t,'',F(ans)+' LE',[F(unit)+' LE',F(total-ans)+' LE',F(ans+unit)+' LE',F(Math.abs(ans-unit))+' LE'],
+    'Add the parts of the ratio to find the number of equal parts. Divide the total by that number to get the value of <b>one part</b>, then multiply by '+nm[j]+'\'s number of parts.',
+    'Parts = '+parts.join(' + ')+' = '+sum+'. One part = '+F(total)+' ÷ '+sum+' = '+F(unit)+' LE. '+nm[j]+' gets '+parts[j]+' × '+F(unit)+' = <b>'+F(ans)+' LE</b>.',
+    {k:'propDiv',parts:parts,total:total,j:j,out:F(ans)+' LE'},{small:1});
+},
+function percent(){
+  var s=R(0,2),O,r,t,ans,cands,why,meta;
+  if(s===0){O=R(5,100)*20;r=one([5,10,15,20,25,30,40]);var disc=fx(O*r/100);ans=fx(O-disc);
+    t='A shop gives a '+r+'% discount on a jacket that costs '+F(O)+' LE. What is the price after the discount?';cands=[disc,fx(O+disc),fx(ans+disc/2),fx(O-r)];
+    why='Discount = '+F(O)+' × '+r+'/100 = '+F(disc)+' LE. Price after discount = '+F(O)+' − '+F(disc)+' = <b>'+F(ans)+' LE</b>.';meta={k:'pct0',O:O,r:r,out:F(ans)+' LE'};
+    return MC(t,'',F(ans)+' LE',cands.map(function(x){return F(x)+' LE'}),'First find the discount value: price × rate ÷ 100. Then <b>subtract</b> it from the original price.',why,meta,{small:1})}
+  if(s===1){O=R(5,100)*20;r=one([5,10,15,20,25,30,40]);var Pd=O*(100-r)/100;
+    t='Sandy paid '+F(Pd)+' LE for sneakers after a '+r+'% discount. What was the original price?';cands=[fx(Pd*(100+r)/100),fx(Pd+r),fx(Pd*r/100),fx(Pd*(100-r)/100)];
+    why='She paid '+(100-r)+'% of the original price. '+(100-r)+'/100 = '+F(Pd)+'/P, so P = '+F(Pd)+' × 100 ÷ '+(100-r)+' = <b>'+F(O)+' LE</b>.';meta={k:'pct1',Pd:Pd,r:r,out:F(O)+' LE'};
+    return MC(t,'',F(O)+' LE',cands.map(function(x){return F(x)+' LE'}),'After a discount of '+r+'% you pay <b>'+(100-r)+'%</b> of the original price. Use '+(100-r)+'/100 = paid ÷ original and cross multiply.',why,meta,{small:1})}
+  var Fe=R(2,30)*50,tx=one([5,10,12,14,15,20]),tax=fx(Fe*tx/100);ans=fx(Fe+tax);
+  t='Omar subscribes to an internet service for '+F(Fe)+' LE a month. A '+tx+'% tax is added. How much does he pay in total each month?';
+  return MC(t,'',F(ans)+' LE',[tax,fx(Fe-tax),fx(Fe+tx),fx(ans+tax)].map(function(x){return F(x)+' LE'}),'Find the tax value (price × rate ÷ 100), then <b>add</b> it to the service fee.',
+    'Tax = '+F(Fe)+' × '+tx+'/100 = '+F(tax)+' LE. Total = '+F(Fe)+' + '+F(tax)+' = <b>'+F(ans)+' LE</b>.',{k:'pct2',Fe:Fe,tx:tx,out:F(ans)+' LE'},{small:1});
+}];
+
+// ---- 1-3 Sets and Their Operations
+var L13=[
+function digitsSet(){
+  var n=String(R(1000,99999)),a=n.split('');if(a.length===0)return null;var dup=one(a);n=n.slice(0,1)+dup+n.slice(1);var digs=n.split('').map(Number);
+  var uniq=[];digs.forEach(function(d){if(uniq.indexOf(d)<0)uniq.push(d)});
+  var ans=setStr(uniq),extra=R(0,9);while(uniq.indexOf(extra)>=0)extra=R(0,9);
+  var cands=['{'+digs.slice().sort(function(x,y){return x-y}).join(', ')+'}',setStr(uniq.slice(1)),setStr(uniq.concat([extra]))];
+  return MC('Write the set of digits of the number '+n+' using the listing method.','',ans,cands,
+    'A set lists each element <b>once</b> (no repetition), and the order does not matter. Write each different digit one time.',
+    'The digits are '+digs.join(', ')+'; written without repeating: <b>'+ans+'</b>.',{k:'digitsSet',n:n,out:ans});
+},
+function belongs(){
+  var A=sample([1,2,3,4,5,6,7,8,9,10,11,12],R(4,5)),x=A[R(0,A.length-1)],y=R(1,14);while(A.indexOf(y)>=0)y=R(1,14);
+  var ans=x+' ∈ A';
+  return MC('Let A = '+setStr(A)+'. Which statement is true?','',ans,[x+' ∉ A',y+' ∈ A'],
+    'The symbol <b>∈</b> means "belongs to" and <b>∉</b> means "does not belong to". Check each number against the list.',
+    x+' is in the list, so <b>'+ans+'</b>; '+y+' is not in the list.',{k:'belongs',A:A,x:x,y:y,out:ans},{max:3});
+},
+function subset(){
+  var X=sample([1,2,3,4,5,6,7,8,9],5),sub=sample(X,3),outsideAll=[1,2,3,4,5,6,7,8,9].filter(function(z){return X.indexOf(z)<0});
+  function bad(){var b=sample(X,2),o=one(outsideAll);return b.concat([o])}
+  var cands=[setStr(bad()),setStr(bad()),setStr(bad())];
+  return MC('Which of these sets is a subset of X = '+setStr(X)+'?','',setStr(sub),cands,
+    'B is a subset of X if <b>every</b> element of B belongs to X. Look for the set that has no number outside X.',
+    'Every element of '+setStr(sub)+' belongs to X, so <b>'+setStr(sub)+' ⊂ X</b>. The other sets each contain a number that is not in X.',
+    {k:'subset',X:X,sub:sub,out:setStr(sub)});
+},
+function numSubsets(){
+  var n=R(2,6),els=sample([1,2,3,4,5,6,7,8,9],n),ans=Math.pow(2,n);
+  return MC('How many subsets does the set A = '+setStr(els)+' have?','',ans,[2*n,n*n,ans-1,ans*2],
+    'Each element is either in a subset or out of it. With '+n+' elements, multiply 2 by itself '+n+' times (the empty set and A itself are subsets too).',
+    'The number of subsets of an n-element set is 2<sup>n</sup>. Here 2<sup>'+n+'</sup> = <b>'+ans+'</b>.',{k:'numSubsets',n:n,out:F(ans)},{nonneg:1});
+},
+function unionInt(){
+  var A=sample([1,2,3,4,5,6,7,8,9],4),B,disj=Math.random()<.15;
+  if(disj){var rest=[1,2,3,4,5,6,7,8,9].filter(function(z){return A.indexOf(z)<0});B=sample(rest,R(2,3))}
+  else{B=sample(A,R(1,2)).concat(sample([1,2,3,4,5,6,7,8,9].filter(function(z){return A.indexOf(z)<0}),R(1,2)))}
+  var un=A.slice();B.forEach(function(z){if(un.indexOf(z)<0)un.push(z)});var it=A.filter(function(z){return B.indexOf(z)>=0}),isU=Math.random()<.5;
+  var ans=setStr(isU?un:it),oth=setStr(isU?it:un),cands=[oth];
+  if(isU&&un.length>1)cands.push(setStr(un.slice(1)));if(!isU&&it.length){cands.push(setStr(it.concat([A.filter(function(z){return B.indexOf(z)<0})[0]])))}
+  cands.push(setStr(A));cands.push(setStr(B));
+  return MC('If A = '+setStr(A)+' and B = '+setStr(B)+', find A '+(isU?'∪':'∩')+' B.','',ans,cands,
+    (isU?'The <b>union</b> A ∪ B contains the elements that belong to A <b>or</b> B (write a repeated element only once).':'The <b>intersection</b> A ∩ B contains only the elements that belong to <b>both</b> A and B. If there are none, the answer is the empty set { }.'),
+    (isU?'Put all the elements of A and B together without repeating: ':'The common elements are: ')+'<b>'+ans+'</b>.',{k:'unionInt',A:A,B:B,isU:isU,out:ans});
+},
+function setType(){
+  var bank=[['{2, 3, 5}','Finite'],['The set of digits of the number 4540','Finite'],['N = {0, 1, 2, 3, …}','Infinite'],['The set of natural numbers','Infinite'],['The set of integers between 1 and 2','Empty'],
+    ['The set of natural numbers less than 4','Finite'],['The set of positive integers less than 1','Empty'],['The set of days of the week','Finite'],['Z = {…, −2, −1, 0, 1, 2, …}','Infinite'],['The set of even numbers between 3 and 5','Finite']],it=one(bank);
+  return MC('What type of set is this?',it[0],it[1],['Finite','Infinite','Empty'].filter(function(z){return z!==it[1]}),
+    'A <b>finite</b> set has a limited number of elements, an <b>infinite</b> set never ends, and an <b>empty</b> set has no elements at all. Try to list the elements.',
+    'Listing the elements shows that it is a <b>'+it[1].toLowerCase()+'</b> set.',null,{max:3,small:1});
+}];
+
+// ---- 1-4 Operations on Integers
+var L14=[
+function addInt(){
+  var a=R(2,20)*one([1,-1]),b=R(2,20)*one([1,-1]),ans=a+b;
+  return MC('Find the result:',F(a)+' + '+P(b),ans,[Math.abs(a)+Math.abs(b),-(Math.abs(a)+Math.abs(b)),a-b,Math.abs(Math.abs(a)-Math.abs(b))*(ans>=0?-1:1)],
+    'Same signs: add the absolute values and keep the sign. Opposite signs: subtract the smaller absolute value from the larger one and take the sign of the integer with the <b>larger</b> absolute value.',
+    'Using the absolute values: <b>'+F(ans)+'</b>.',{k:'addInt',a:a,b:b,out:F(ans)});
+},
+function subInt(){
+  var a=R(-15,15),b=R(-15,15);if(!a||!b)return null;var ans=a-b;
+  return MC('Find the result:',F(a)+' − '+P(b),ans,[a+b,-ans,b-a,Math.abs(a)-Math.abs(b)],
+    'Subtracting b is the same as adding its opposite: <b>a − b = a + (−b)</b>. Change the subtraction to addition, then use the addition rules.',
+    F(a)+' − '+P(b)+' = '+F(a)+' + '+P(-b)+' = <b>'+F(ans)+'</b>.',{k:'subInt',a:a,b:b,out:F(ans)});
+},
+function mulInt(){
+  var a=R(2,12)*one([1,-1]),b=R(2,12)*one([1,-1]),ans=a*b;
+  return MC('Find the product:',P(a)+' × '+P(b),ans,[-ans,a+b,Math.abs(a)+Math.abs(b)],
+    'Same signs give a <b>positive</b> product; opposite signs give a <b>negative</b> product. Multiply the absolute values first.',
+    'The product of '+Math.abs(a)+' and '+Math.abs(b)+' is '+Math.abs(ans)+' and the signs are '+(ans>0?'the same':'different')+', so the result is <b>'+F(ans)+'</b>.',{k:'mulInt',a:a,b:b,out:F(ans)});
+},
+function divInt(){
+  var b=R(2,12)*one([1,-1]),q=R(2,12)*one([1,-1]),n=b*q;
+  return MC('Find the quotient:',P(n)+' ÷ '+P(b),q,[-q,n*b,q+b,Math.abs(q)],
+    'Divide the absolute values. Same signs give a <b>positive</b> quotient; opposite signs give a <b>negative</b> quotient.',
+    'Check by multiplying: '+P(q)+' × '+P(b)+' = '+F(n)+', so the quotient is <b>'+F(q)+'</b>.',{k:'divInt',n:n,b:b,out:F(q)});
+},
+function signQ(){
+  var neg=Math.random()<.5,kind=one(['product','quotient']),items=[],negCount=neg?1:3;
+  function mk(isNeg){var a=R(2,9),b=R(2,9);if(isNeg){if(Math.random()<.5)a=-a;else b=-b}else if(Math.random()<.5){a=-a;b=-b}
+    if(kind==='quotient'){var n=a*b;return {s:P(n)+' ÷ '+P(b),val:n/b}}return {s:P(a)+' × '+P(b),val:a*b}}
+  var correct=mk(neg);
+  // want exactly one expression with the asked sign
+  var wrongs=[];while(wrongs.length<3){var w=mk(!neg);if(w.s!==correct.s&&wrongs.every(function(x){return x.s!==w.s}))wrongs.push(w)}
+  return MC('Which '+kind+' is '+(neg?'negative':'positive')+'?','',correct.s,wrongs.map(function(w){return w.s}),
+    'Count the negative signs: <b>one</b> negative factor gives a negative result; zero or two negative factors give a positive result.',
+    correct.s+' = <b>'+F(correct.val)+'</b>, which is '+(neg?'negative':'positive')+'.',{k:'signQ',neg:neg,vals:[correct.val].concat(wrongs.map(function(w){return w.val})),out:correct.s},{small:1});
+},
+function property(){
+  var a=R(2,9)*one([1,-1]),b=R(2,9)*one([1,-1]),c=R(2,9)*one([1,-1]),bank=[
+    ['Commutative property',P(a)+' + '+P(b)+' = '+P(b)+' + '+P(a)],['Commutative property',P(a)+' × '+P(b)+' = '+P(b)+' × '+P(a)],
+    ['Associative property','('+P(a)+' + '+P(b)+') + '+P(c)+' = '+P(a)+' + ('+P(b)+' + '+P(c)+')'],['Associative property','('+P(a)+' × '+P(b)+') × '+P(c)+' = '+P(a)+' × ('+P(b)+' × '+P(c)+')'],
+    ['Additive identity',P(a)+' + 0 = '+P(a)],['Additive inverse',P(a)+' + '+P(-a)+' = 0'],['Multiplicative identity',P(a)+' × 1 = '+P(a)],
+    ['Distributive property',P(a)+' × ('+P(b)+' + '+P(c)+') = '+P(a)+' × '+P(b)+' + '+P(a)+' × '+P(c)]],
+    it=one(bank),names=['Commutative property','Associative property','Additive identity','Additive inverse','Multiplicative identity','Distributive property'];
+  return MC('Which property of integers is shown?',it[1],it[0],sample(names.filter(function(z){return z!==it[0]}),3),
+    'Ask yourself: did the <b>order</b> change, did the <b>grouping</b> (brackets) change, or is a special number (0 or 1) or an opposite involved?',
+    'This is the <b>'+it[0]+'</b>.',null,{small:1});
+},
+function story(){
+  if(Math.random()<.5){var H=R(80,300)*10,D=R(2,40)*10;
+    return MC('A mountain peak is '+F(H)+' metres above sea level. A depression is '+F(D)+' metres below sea level. What is the difference in height between them, in metres?','',F(H+D),[F(H-D),F(D-H),F(H+D+10),F(H+D-10)],
+      'A point below sea level has a <b>negative</b> height. The difference = higher − lower = '+F(H)+' − ('+F(-D)+').',
+      F(H)+' − ('+F(-D)+') = '+F(H)+' + '+F(D)+' = <b>'+F(H+D)+'</b> metres.',{k:'storyMt',H:H,D:D,out:F(H+D)},{small:1})}
+  var a=R(-9,-2),b=R(3,12),c=R(8,15),ans=a+b-c;
+  return MC('At 6 a.m. the temperature was '+F(a)+'°C. By noon it rose by '+b+' degrees, and by night it fell by '+c+' degrees. What was the temperature at night?','',F(ans)+'°C',[F(a+b+c)+'°C',F(a-b-c)+'°C',F(a-b+c)+'°C',F(-ans)+'°C'],
+    'Start from the first temperature. A rise means <b>add</b>, a fall means <b>subtract</b>. Work from left to right.',
+    F(a)+' + '+b+' − '+c+' = <b>'+F(ans)+'°C</b>.',{k:'storyTemp',a:a,b:b,c:c,out:F(ans)+'°C'},{small:1});
+}];
+
+// ---- 1-5 Operations on Rational Numbers
+function rf(){var d,n,g=0;do{d=one([2,3,4,5,6,8,9,10,12]);n=R(1,d-1)*one([1,-1])}while(gcd(Math.abs(n),d)!==1);return [n,d]}
+var L15=[
+function addFrac(){
+  var a=rf(),b=rf();if(Math.random()<.4)b=[R(1,a[1]-1)*one([1,-1]),a[1]];if(gcd(Math.abs(b[0]),b[1])!==1)return null;
+  var N=a[0]*b[1]+b[0]*a[1],D=a[1]*b[1];if(N===0)return null;var ans=Qm(N,D);
+  return MC('Find the result in simplest form:',Qraw(a[0],a[1])+' + '+QP(b[0],b[1]),ans,[Qm(a[0]+b[0],a[1]+b[1]),Qm(-N,D),Qm(a[0]*b[1]-b[0]*a[1],D),Qm(a[0]+b[0],a[1]*b[1])],
+    'Make the denominators equal first (use the product of the denominators, or a common multiple), add the numerators, then simplify. Write answers greater than 1 as a mixed number.',
+    'Common denominator: ('+a[0]+' × '+b[1]+' + '+b[0]+' × '+a[1]+') ÷ '+D+' = <b>'+ans+'</b>.',{k:'addFrac',a:a,b:b,out:plain(ans)},{small:1});
+},
+function subFrac(){
+  var a=rf(),b=rf();if(Math.random()<.4)b=[R(1,a[1]-1)*one([1,-1]),a[1]];if(gcd(Math.abs(b[0]),b[1])!==1)return null;
+  var N=a[0]*b[1]-b[0]*a[1],D=a[1]*b[1];if(N===0)return null;var ans=Qm(N,D);
+  return MC('Find the result in simplest form:',Qraw(a[0],a[1])+' − '+QP(b[0],b[1]),ans,[Qm(a[0]*b[1]+b[0]*a[1],D),Qm(-N,D),Qm(a[0]-b[0],a[1]-b[1]>0?a[1]-b[1]:a[1]*b[1]),Qm(a[0]-b[0],a[1])],
+    'Subtracting is the same as <b>adding the additive inverse</b>: a/b − c/d = a/b + (−c/d). Use a common denominator, then simplify.',
+    'Common denominator '+D+': ('+a[0]+' × '+b[1]+' − '+P(b[0])+' × '+a[1]+') ÷ '+D+' = <b>'+ans+'</b>.',{k:'subFrac',a:a,b:b,out:plain(ans)},{small:1});
+},
+function mulFrac(){
+  var a=rf(),b=rf();if(Math.random()<.4)a=[a[0]*one([1,2,3])+0,a[1]];if(gcd(Math.abs(a[0]),a[1])!==1&&Math.abs(a[0])>a[1]*3)return null;
+  var N=a[0]*b[0],D=a[1]*b[1];var ans=Qm(N,D);
+  return MC('Find the product in simplest form:',QP(a[0],a[1])+' × '+QP(b[0],b[1]),ans,[Qm(a[0]*b[1],a[1]*b[0]),Qm(-N,D),Qm(a[0]+b[0],a[1]+b[1]),Qm(a[0]*b[0],a[1]+b[1])],
+    'Multiply the numerators together and the denominators together (you can simplify first). Remember the sign rules.',
+    '('+a[0]+' × '+P(b[0])+') ÷ ('+a[1]+' × '+b[1]+') = <b>'+ans+'</b>.',{k:'mulFrac',a:a,b:b,out:plain(ans)},{small:1});
+},
+function divFrac(){
+  var a=rf(),b=rf();var N=a[0]*b[1],D=a[1]*b[0];var ans=Qm(N,D);
+  return MC('Find the quotient in simplest form:',QP(a[0],a[1])+' ÷ '+QP(b[0],b[1]),ans,[Qm(a[0]*b[0],a[1]*b[1]),Qm(a[1]*b[0],a[0]*b[1]),Qm(-N,D),Qm(a[0]*b[1],a[1]*b[1])],
+    'Dividing by a fraction is multiplying by its <b>multiplicative inverse</b> (flip the second fraction): a/b ÷ c/d = a/b × d/c.',
+    QP(a[0],a[1])+' × '+QP(b[1],b[0]>0?b[0]:-b[0])+(b[0]<0?' (with the sign kept)':'')+' = <b>'+ans+'</b>.',{k:'divFrac',a:a,b:b,out:plain(ans)},{small:1});
+},
+function forms(){
+  var s=R(0,3);
+  if(s===0){var d=one([2,4,5,10,20,25,50]),n=R(1,d-1);if(gcd(n,d)!==1)return null;var p=fx(n*100/d);
+    return MC('Express this fraction as a percentage:',fr(n,d),F(p)+'%',[F(fx(p/10))+'%',F(fx(p*10))+'%',F(fx(n*d))+'%',F(100-p)+'%'],'To change a fraction to a percentage, <b>multiply it by 100%</b>.',fr(n,d)+' × 100% = <b>'+F(p)+'%</b>.',{k:'frac2pct',n:n,d:d,out:F(p)+'%'})}
+  if(s===1){var d2=one([2,4,5,8,10,20,25]),n2=R(1,d2-1);if(gcd(n2,d2)!==1)return null;var dc=fx(n2/d2);
+    return MC('Express this fraction as a decimal:',fr(n2,d2),F(dc),[F(fx(dc*10)),F(fx(dc/10)),F(fx(d2/n2)),F(fx(1-dc))],'Divide the numerator by the denominator (the top by the bottom).',fr(n2,d2)+' = '+n2+' ÷ '+d2+' = <b>'+F(dc)+'</b>.',{k:'frac2dec',n:n2,d:d2,out:F(dc)})}
+  if(s===2){var p3=one([5,10,15,25,35,45,55,60,65,75,85,90]),g=gcd(p3,100),ans=Qs(p3/g,100/g);
+    return MC('Express '+p3+'% as a fraction in simplest form:','',ans,[Qs(p3,10),Qs(100,p3),Qs(p3,1000),fr(p3,100)],'A percentage is a fraction with denominator 100. Write it, then <b>simplify</b> (divide top and bottom by the same number).',p3+'% = '+fr(p3,100)+' = <b>'+ans+'</b>.',{k:'pct2frac',p:p3,out:plain(ans)},{small:1})}
+  var w=R(1,3),d4=one([2,4,5,10]),n4=R(1,d4-1);if(gcd(n4,d4)!==1)return null;var p4=fx((w+n4/d4)*100);
+  return MC('Express this mixed number as a percentage:',w+fr(n4,d4),F(p4)+'%',[F(fx(p4/10))+'%',F(fx(p4*10))+'%',F(fx(n4*100/d4))+'%',F(fx(p4+100))+'%'],'Multiply the mixed number by 100%. You can do the whole number and the fraction separately.',w+' = '+(w*100)+'% and '+fr(n4,d4)+' = '+F(fx(n4*100/d4))+'%, so the total is <b>'+F(p4)+'%</b>.',{k:'mixed2pct',w:w,n:n4,d:d4,out:F(p4)+'%'});
+},
+function inverse(){
+  var a=rf(),mult=Math.random()<.6;
+  if(mult){var neg=a[0]<0,ans=Qs(a[1]*(neg?-1:1),Math.abs(a[0]));
+    return MC('What is the multiplicative inverse of '+Qraw(a[0],a[1])+' ?','',ans,[Qs(-a[0],a[1]),Qs(-a[1]*(neg?-1:1),Math.abs(a[0])),Qraw(a[0],a[1]),Qs(a[0]*a[1],1)],
+      'The multiplicative inverse of a number is the number that gives <b>1</b> when you multiply them: swap the numerator and the denominator and keep the sign.',
+      Qraw(a[0],a[1])+' × '+ans+' = 1, so the inverse is <b>'+ans+'</b>.',{k:'multInv',a:a,out:plain(ans)},{small:1})}
+  var ans2=Qs(-a[0],a[1]);
+  return MC('What is the additive inverse of '+Qraw(a[0],a[1])+' ?','',ans2,[Qs(a[1]*(a[0]<0?-1:1),Math.abs(a[0])),Qs(-a[1]*(a[0]<0?-1:1),Math.abs(a[0])),Qraw(a[0],a[1]),'0'],
+    'The additive inverse of a number is the number that gives <b>0</b> when you add them: just change the sign.',
+    Qraw(a[0],a[1])+' + '+QP(-a[0],a[1])+' = 0, so the inverse is <b>'+ans2+'</b>.',{k:'addInv',a:a,out:plain(ans2)},{small:1});
+}];
+
+// =====================================================================
+// UNIT 2 — Algebra
+// =====================================================================
+var VARS=['x','y','n','m','k'];
+var L21=[
+function classify(){
+  var v=one(VARS),a=R(2,9),b=R(1,12),c=R(1,20),kind=one(['equation','inequality','algebraic expression']),s;
+  if(kind==='equation')s=one([alg([[a,v],[b,'']])+' = '+c,alg([[a,v],[-b,'']])+' = '+c,v+' + '+b+' = '+alg([[a,v]])]);
+  else if(kind==='inequality')s=alg([[a,v],[-b,'']])+' '+one(['&lt;','&gt;','≤','≥'])+' '+c;
+  else s=one([alg([[a,v],[b,'']]),alg([[a,v],[-b,'y']]),alg([[a,v],[-b,'']])]);
+  return MC('What is this?',s,kind,['equation','inequality','algebraic expression'].filter(function(z){return z!==kind}),
+    'An <b>equation</b> has an equal sign (=) between two expressions. An <b>inequality</b> has &lt; , &gt; , ≤ or ≥ . An <b>algebraic expression</b> has neither.',
+    'It '+(kind==='equation'?'has an equal sign':kind==='inequality'?'has an inequality sign':'has no equal or inequality sign')+', so it is an <b>'+kind+'</b>.',{k:'classify',s:plain(s),out:kind},{max:3});
+},
+function translate(){
+  var v=one(VARS),a=R(2,9),b=R(2,12),s=R(0,3),t,ans,w;
+  if(s===0){t='Subtract '+b+' from '+a+' times the number '+v+'.';ans=alg([[a,v],[-b,'']]);w=[alg([[-a,v],[b,'']]).replace(/^−/,'')+'',b+' − '+T(a,v),a+'('+v+' − '+b+')',alg([[a,v],[b,'']])]}
+  else if(s===1){t='The sum of '+a+' times the number '+v+' and '+b+'.';ans=alg([[a,v],[b,'']]);w=[alg([[b,v],[a,'']]),a+'('+v+' + '+b+')',alg([[a,v],[-b,'']])]}
+  else if(s===2){t='The number '+v+' is increased by '+b+' and then multiplied by '+a+'.';ans=a+'('+v+' + '+b+')';w=[alg([[a,v],[b,'']]),alg([[1,v],[a*b,'']]),a+'('+v+' − '+b+')']}
+  else{t='Double the number '+v+', then add '+b+'. The result is '+(a*2+b)+'.';ans=alg([[2,v],[b,'']])+' = '+(a*2+b);w=[alg([[2,v],[-b,'']])+' = '+(a*2+b),alg([[2,v],[b,'']])+' = '+a,'2('+v+' + '+b+') = '+(a*2+b)]}
+  w=w.filter(function(z){return z&&z!==ans});
+  return MC('Which one matches the sentence?  '+t,'',ans,w,'Translate the words one step at a time: "times" is ×, "sum" is +, "subtract b from" means the other number comes first, and brackets show what is done first.',
+    'The sentence translates to <b>'+ans+'</b>.',{k:'translate',s:s,a:a,b:b,out:ans},{small:1});
+},
+function terms(){
+  var cx=R(2,9)*one([1,-1]),cy=R(2,9)*one([1,-1]),cxy=R(2,9)*one([1,-1]),k0=R(2,9)*one([1,-1]);
+  if(cx===cy||cx===cxy||cy===cxy)return null;
+  var expr=alg([[cx,'x'],[cy,'y'],[cxy,'xy'],[k0,'']]),what=one(['coefficient of x','coefficient of y','coefficient of xy','constant term','number of terms']),ans,vals;
+  if(what==='coefficient of x')ans=cx;else if(what==='coefficient of y')ans=cy;else if(what==='coefficient of xy')ans=cxy;else if(what==='constant term')ans=k0;else ans=4;
+  var cands=what==='number of terms'?[3,5,6,2]:[-ans,cx===ans?cy:cx,cxy===ans?cy:cxy,k0===ans?cx:k0,Math.abs(ans)];
+  return MC('The algebraic expression has four terms. What is the '+what+'?',expr,ans,cands,
+    'Terms are separated by + and − signs, and the sign in front belongs to the term. The <b>coefficient</b> is the number that multiplies the variable(s); the <b>constant</b> has no variable.',
+    'In '+expr+', the '+what+' is <b>'+F(ans)+'</b>.',{k:'terms',c:[cx,cy,cxy,k0],what:what,out:F(ans)});
+},
+function likeTerms(){
+  var t=R(0,2),c1=R(2,9)*one([1,-1]),c2=R(2,9)*one([1,-1]),base,ans,wrong;if(c1===c2)c2=c1+1;if(c2===0)c2=3;
+  if(t===0){var p=R(1,3);base=T(c1,'x')+(p>1?'<sup>'+p+'</sup>':'');ans=T(c2,'x')+(p>1?'<sup>'+p+'</sup>':'');var q=p===1?2:p+1;wrong=[T(c2,'x')+'<sup>'+q+'</sup>',T(c2,'y')+(p>1?'<sup>'+p+'</sup>':''),T(c2,'xy')+(p>1?'<sup>'+p+'</sup>':''),String(c2)]}
+  else if(t===1){base=T(c1,'xy');ans=T(c2,'yx');wrong=[T(c2,'x'),T(c2,'y'),T(c2,'x')+'<sup>2</sup>y',String(c2)]}
+  else{var pw=R(2,3);base=T(c1,'x')+'<sup>'+pw+'</sup>';ans=T(c2,'x')+'<sup>'+pw+'</sup>';wrong=[T(c2,'x'),T(c2,'x')+'<sup>'+(pw+1)+'</sup>',T(c2,'y')+'<sup>'+pw+'</sup>',T(c2,'xy')]}
+  return MC('Which term is a like term to '+base+' ?','',ans,wrong,
+    '<b>Like terms</b> have the same variables raised to the same powers; only the coefficients can be different. (Remember xy = yx.)',
+    '<b>'+ans+'</b> has the same variables and powers as '+base+', so it is a like term.',{k:'likeTerms',t:t,out:plain(ans),base:plain(base)},{small:1});
+},
+function simplify(){
+  var s=R(0,1);
+  if(s===0){var a=R(1,9)*one([1,-1]),b=R(1,9)*one([1,-1]),c=R(1,9)*one([1,-1]),d=R(1,9)*one([1,-1]);if(a+c===0||b+d===0)return null;
+    var expr=alg([[a,'x'],[b,'y'],[c,'x'],[d,'y']]),ans=alg([[a+c,'x'],[b+d,'y']]);
+    return MC('Simplify the expression:',expr,ans,[alg([[a-c,'x'],[b-d,'y']]),alg([[a+c+b+d,'x']]),alg([[a+c,'x'],[b-d,'y']]),alg([[a+c,'y'],[b+d,'x']])],
+      'Group the like terms together (all the <b>x</b> terms, then all the <b>y</b> terms) and add their coefficients.',
+      'Coefficients of x: '+F(a)+' and '+F(c)+' → '+F(a+c)+'; coefficients of y: '+F(b)+' and '+F(d)+' → '+F(b+d)+'. Result: <b>'+ans+'</b>.',{k:'simp1',a:a,b:b,c:c,d:d,out:ans},{small:1})}
+  var p=R(2,5),q=R(2,6),r=R(1,7),s2=R(2,5),t=R(1,6),cx=p*q-s2,k0=-p*r+s2*t;if(cx===0||k0===0)return null;
+  var expr2=p+'('+alg([[q,'x'],[-r,'']])+') − '+s2+'('+alg([[1,'x'],[-t,'']])+')',ans2=alg([[cx,'x'],[k0,'']]);
+  return MC('Simplify the expression:',expr2,ans2,[alg([[cx,'x'],[-p*r-s2*t,'']]),alg([[p*q+s2,'x'],[k0,'']]),alg([[cx,'x'],[p*r-s2*t,'']]),alg([[cx,'x'],[-k0,'']])],
+    'Use the <b>distributive property</b> to remove the brackets (careful with the minus sign in front of the second bracket!), then add the like terms.',
+    p+'(…) = '+alg([[p*q,'x'],[-p*r,'']])+' and −'+s2+'(…) = '+alg([[-s2,'x'],[s2*t,'']])+'. Together: <b>'+ans2+'</b>.',{k:'simp2',p:p,q:q,r:r,s:s2,t:t,out:ans2},{small:1});
+},
+function evalExpr(){
+  var s=R(0,3),t,ans,w,why;
+  if(s===0){var x=R(2,9),a=R(2,6),b=R(2,6),c=R(2,6);ans=(a+b+c)*x;t='The sides of a triangle are '+T(a,'x')+', '+T(b,'x')+' and '+T(c,'x')+' (in cm). Find its perimeter when x = '+x+'.';w=[a+b+c+x,a*b*c*x,(a+b+c)+x*3,ans+x];why='Perimeter = '+alg([[a+b+c,'x']])+' = '+(a+b+c)+' × '+x+' = <b>'+ans+' cm</b>.';ans=ans+' cm';w=w.map(function(z){return z+' cm'})}
+  else if(s===1){var l=R(3,15),wd=R(2,12);ans=l*wd;t='Use the formula A = l × w to find the area of a rectangle with l = '+l+' cm and w = '+wd+' cm.';w=[2*(l+wd),l+wd,l*wd*2,l*l];why='A = '+l+' × '+wd+' = <b>'+ans+' cm²</b>.';ans=ans+' cm²';w=w.map(function(z){return z+' cm²'})}
+  else if(s===2){var e=R(2,9);ans=e*e*e;t='The volume of a cube with edge x is V = x³. Find V when x = '+e+' cm.';w=[e*3,e*e,e*e*2,e*e*e+e];why='V = '+e+' × '+e+' × '+e+' = <b>'+ans+' cm³</b>.';ans=ans+' cm³';w=w.map(function(z){return z+' cm³'})}
+  else{var xv=R(2,6),a2=R(2,6),b2=R(1,9),yv=R(1,6);ans=a2*xv+3*yv-b2;if(ans<=0)return null;t='Find the value of '+alg([[a2,'x'],[3,'y'],[-b2,'']])+' when x = '+xv+' and y = '+yv+'.';w=[a2+xv+3+yv-b2,a2*xv+3+yv-b2,a2*xv*3*yv-b2,ans+2*b2];why='Substitute: '+a2+' × '+xv+' + 3 × '+yv+' − '+b2+' = <b>'+ans+'</b>.'}
+  return MC(t,'',ans,w,'Replace each letter by its value (keep the multiplication signs that are hidden next to the letters), then calculate following the order of operations.',why,{k:'evalExpr',s:s,out:String(ans)},{small:1});
+}];
+
+var L22=[
+function formEq(){
+  var v=one(VARS),a=R(2,9),b=R(2,15),c=R(2,20)*one([1,-1]),s=R(0,2),t,ans,w;
+  if(s===0){t='When '+a+' is added to a number, the result is '+F(c)+'.';ans=v+' + '+a+' = '+F(c);w=[v+' − '+a+' = '+F(c),a+' − '+v+' = '+F(c),T(a,v)+' = '+F(c)]}
+  else if(s===1){var k=R(2,4);t='When '+b+' is subtracted from '+(k===2?'twice':k+' times')+' a number, the result is '+F(c)+'.';ans=T(k,v)+' − '+b+' = '+F(c);w=[b+' − '+T(k,v)+' = '+F(c),T(k,v)+' + '+b+' = '+F(c),k+'('+v+' − '+b+') = '+F(c)]}
+  else{t='The sum of '+(a%2?'three':'three')+' consecutive odd numbers is '+(3*(2*a+1)+6)+'.';var S=3*(2*a+1)+6;ans=v+' + ('+v+' + 2) + ('+v+' + 4) = '+S;w=[v+' + ('+v+' + 1) + ('+v+' + 2) = '+S,'3'+v+' = '+S,v+' + 2 + 4 = '+S]}
+  return MC('Which equation represents the situation?  '+t,'',ans,w,'Call the unknown number <b>x</b>. Translate the sentence in order: "added to" is +, "subtracted from" means the other quantity comes first, "result" is =.',
+    'The situation is written as <b>'+ans+'</b>.',{k:'formEq',s:s,out:ans},{small:1});
+},
+function solve(){
+  var v=one(VARS),x=R(1,12)*one([1,-1]),a=R(2,9),b=R(1,15),s=R(0,3),eq,c,mist;
+  if(s===0){c=x+b;eq=v+' + '+b+' = '+F(c);mist=[x+2*b,c+b]}
+  else if(s===1){c=a*x;eq=T(a,v)+' = '+F(c);mist=[a*c,c-a,-x]}
+  else if(s===2){c=a*x+b;eq=T(a,v)+' + '+b+' = '+F(c);mist=[(c+b)/a,c-b,a*c-b,-x]}
+  else{c=a*x-b;eq=T(a,v)+' − '+b+' = '+F(c);mist=[(c-b)/a,c+b,(c+b)*a,-x]}
+  return MC('Find the value of '+v+':',eq,x,mist,
+    'Undo the operations <b>backwards</b>: first undo the addition or subtraction (do the same to both sides), then divide both sides by the number that multiplies '+v+'.',
+    'Solving step by step gives '+v+' = <b>'+F(x)+'</b>. Check: substitute back into the equation.',{k:'solve',s:s,a:a,b:b,c:c,x:x,out:F(x)});
+},
+function firstStep(){
+  var a=R(2,9),b=R(2,15),c=R(20,60),sub=Math.random()<.5,eq=T(a,'x')+(sub?' − ':' + ')+b+' = '+c,ans=sub?'Add '+b+' to both sides':'Subtract '+b+' from both sides';
+  return MC('To get the term '+T(a,'x')+' on its own, what do you do first?',eq,ans,[sub?'Subtract '+b+' from both sides':'Add '+b+' to both sides','Divide both sides by '+b,'Multiply both sides by '+a],
+    'Use the <b>properties of equality</b>: you may add or subtract the same number on both sides. Cancel the constant that is next to '+T(a,'x')+' using its opposite operation.',
+    'Because '+b+' is '+(sub?'subtracted':'added')+', do the opposite: <b>'+ans.toLowerCase()+'</b>.',{k:'firstStep',a:a,b:b,sub:sub,out:ans},{small:1});
+},
+function substitution(){
+  var x=R(2,9),a=R(2,5),b=R(1,9),c=a*x+b,start=Math.max(1,x-R(0,3)),set=[start,start+1,start+2,start+3];if(set.indexOf(x)<0)return null;
+  return MC('Which value in the substitution set '+setStr(set)+' is the solution of '+alg([[a,'x'],[b,'']])+' = '+c+' ?','',x,set.filter(function(z){return z!==x}),
+    'Substitute each value for x and check which one makes the two sides <b>equal</b>.',
+    alg([[a,'x'],[b,'']])+' with x = '+x+': '+a+' × '+x+' + '+b+' = '+c+' ✓, so the solution set is <b>{'+x+'}</b>.',{k:'subst',a:a,b:b,c:c,set:set,out:String(x)});
+},
+function solSet(){
+  var x=R(1,8)*one([1,-1]),a=R(2,6),b=R(1,9),c=a*x+b,dom=one(['Z','N']),inDom=dom==='Z'||x>0,ans=inDom?'{'+F(x)+'}':'{ } (no solution)';
+  return MC('Find the solution set of '+alg([[a,'x'],[b,'']])+' = '+F(c)+' if the substitution set is '+(dom==='Z'?'Z (all integers)':'N (natural numbers 0, 1, 2, …)')+'.','',ans,
+    [inDom?'{ } (no solution)':'{'+F(x)+'}','{'+F(-x)+'}'].concat(inDom?['{'+F(x)+', '+F(-x)+'}']:[]),
+    'First solve the equation. Then check whether the value you found <b>belongs to the substitution set</b>; if it does not, there is no solution in that set.',
+    'The equation gives x = '+F(x)+'. '+(inDom?F(x)+' belongs to '+dom+', so the solution set is <b>'+ans+'</b>.':F(x)+' does not belong to N, so the solution set is the <b>empty set</b>.'),
+    {k:'solSet',a:a,b:b,c:c,dom:dom,out:ans},{max:3,small:1});
+},
+function consecutive(){
+  var s=R(0,2),n,S,t,ans,w;
+  if(s===0){n=R(5,30)*2;S=2*n+2;ans=n;t='The sum of two consecutive even numbers is '+S+'. What is the smaller number?';w=[S/2,S/2+1,n+2,n-2]}
+  else if(s===1){n=R(4,25)*2+1;S=3*n+6;ans=n;t='The sum of three consecutive odd numbers is '+S+'. What is the smallest number?';w=[S/3,n+2,n-2,S/3+2]}
+  else{n=R(5,40);S=3*n+3;ans=n;t='The sum of three consecutive integers is '+S+'. What is the smallest integer?';w=[S/3,n+1,n-1,S/3+1]}
+  return MC(t,'',ans,w,'Let the smallest number be <b>x</b>. The next numbers are x + 1 (consecutive integers) or x + 2 (consecutive even or odd numbers). Write an equation for their sum and solve it.',
+    'With x, '+(s===0?'x + (x + 2)':s===1?'x + (x + 2) + (x + 4)':'x + (x + 1) + (x + 2)')+' = '+S+' → '+(s===0?'2x + 2':s===1?'3x + 6':'3x + 3')+' = '+S+' → x = <b>'+ans+'</b>.',{k:'consec',s:s,S:S,out:String(ans)});
+}];
+
+// =====================================================================
+// UNIT 3 — Statistics
+// =====================================================================
+function tableHTML(xs,fs,l1,l2){return '<table class="tb"><tr><th>'+l1+'</th>'+xs.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr><tr><th>'+l2+'</th>'+fs.map(function(f){return '<td>'+f+'</td>'}).join('')+'</tr></table>'}
+var L31=[
+function freqCount(){
+  var n=R(18,24),lo=R(2,5),vals=[];for(var i=0;i<n;i++)vals.push(lo+R(0,5)+(Math.random()<.4?0:0));
+  var v=one(vals.slice()),cnt=vals.filter(function(z){return z===v}).length;
+  return MC('A teacher recorded the marks of '+n+' students in a quiz. How many students got the mark '+v+'?',vals.join(', '),cnt,[cnt+1,cnt-1,cnt+2,n-cnt],
+    '<b>Organize the data first</b>: arrange the marks in ascending order, so equal marks are next to each other. Then count the '+v+'s (tally them as a frequency).',
+    'The mark '+v+' appears <b>'+cnt+'</b> times in the list.',{k:'freqCount',vals:vals,v:v,out:String(cnt)},{small:1,nonneg:1});
+},
+function atLeast(){
+  var xs=[3,4,5,6,7,8],fs=xs.map(function(){return R(1,9)}),mode=one(['at least','fewer than','total']),v=one([4,5,6,7]),ans;
+  if(mode==='at least')ans=xs.reduce(function(s,x,i){return s+(x>=v?fs[i]:0)},0);else if(mode==='fewer than')ans=xs.reduce(function(s,x,i){return s+(x<v?fs[i]:0)},0);else ans=fs.reduce(function(a,b){return a+b},0);
+  var fv=fs[xs.indexOf(v)],tot=fs.reduce(function(a,b){return a+b},0);
+  var t=mode==='total'?'How many students took the quiz?':'How many students got '+mode+' '+v+' marks?';
+  return MC(t,tableHTML(xs,fs,'Mark','Frequency'),ans,[fv,tot,mode==='at least'?ans-fv:ans+fv,tot-ans],
+    mode==='total'?'The frequency tells how many students got each mark. Add all the frequencies.':'Read the <b>frequency</b> under each mark that fits the question ("at least '+v+'" includes '+v+'; "fewer than '+v+'" does not) and add them.',
+    'Adding the matching frequencies gives <b>'+ans+'</b> students.',{k:'atLeast',xs:xs,fs:fs,mode:mode,v:v,out:String(ans)},{small:1,nonneg:1});
+},
+function mostCommon(){
+  var xs=[3,4,5,6,7,8],fs=xs.map(function(){return R(1,9)}),m=Math.max.apply(null,fs);if(fs.filter(function(z){return z===m}).length>1)return null;var ans=xs[fs.indexOf(m)];
+  return MC('Which mark did most of the students get?',tableHTML(xs,fs,'Mark','Frequency'),ans,xs.filter(function(z){return z!==ans}),
+    'The mark that most students got is the one with the <b>largest frequency</b> (not the largest mark!).',
+    'The largest frequency is '+m+', which belongs to the mark <b>'+ans+'</b>.',{k:'mostCommon',xs:xs,fs:fs,out:String(ans)},{small:1});
+}];
+
+var L32=[
+function meanList(){
+  var n=one([4,5,6]),m=R(10,60),dev=[],s=0;for(var i=0;i<n-1;i++){var d=R(-8,8);dev.push(d);s+=d}dev.push(-s);var vals=dev.map(function(d){return m+d});if(vals.some(function(z){return z<0}))return null;
+  var sum=vals.reduce(function(a,b){return a+b},0);
+  return MC('Find the arithmetic mean (average) of these numbers:',vals.join(' , '),m,[sum,m+1,m-1,sum/(n+1),sum/(n-1)],
+    '<b>Mean = (sum of the values) ÷ (how many values there are).</b> Add all the numbers first, then divide.',
+    'Sum = '+sum+', number of values = '+n+', mean = '+sum+' ÷ '+n+' = <b>'+m+'</b>.',{k:'meanList',vals:vals,out:String(m)},{small:1,nonneg:1});
+},
+function meanFreq(){
+  var xs=one([[16,20,25,30],[10,12,15,20],[2,4,6,8],[5,10,15,20],[12,13,14,15]]),fs=xs.map(function(){return R(1,5)}),S=fs.reduce(function(a,b){return a+b},0),SF=xs.reduce(function(s,x,i){return s+x*fs[i]},0);
+  if(SF%S!==0)return null;var m=SF/S;
+  return MC('Find the arithmetic mean of this frequency table:',tableHTML(xs,fs,'Value (x)','Frequency (f)'),m,[SF,xs.reduce(function(a,b){return a+b},0)/xs.length,m+1,m-1,SF/xs.length],
+    'Multiply each value by its frequency (<b>f × x</b>), add these products, then divide by the <b>sum of the frequencies</b>.',
+    'Σ(f·x) = '+SF+' and Σf = '+S+', so the mean = '+SF+' ÷ '+S+' = <b>'+m+'</b>.',{k:'meanFreq',xs:xs,fs:fs,out:String(m)},{small:1,nonneg:1});
+},
+function median(){
+  var n=one([5,6,7,8]),vals=[];for(var i=0;i<n;i++)vals.push(R(2,30));var s=vals.slice().sort(function(a,b){return a-b}),ans=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;
+  var mean=vals.reduce(function(a,b){return a+b},0)/n;
+  return MC('Find the median of these values:',vals.join(' , '),ans,[vals[Math.floor(n/2)],s[Math.floor(n/2)]+(n%2?1:0),fx(mean),n%2?s[(n-1)/2+1]:s[n/2]],
+    '<b>First arrange the values in order</b> from smallest to largest. The median is the middle value; if there are two middle values, find their average.',
+    'In order: '+s.join(', ')+'. The median is <b>'+F(ans)+'</b>.',{k:'median',vals:vals,out:F(ans)},{small:1,nonneg:1});
+},
+function mode(){
+  var m=R(3,25),vals=[m,m,m],tries=0;while(vals.length<8&&tries++<30){var z=R(2,28);if(z!==m&&vals.filter(function(q){return q===z}).length<2)vals.push(z)}if(vals.length<8)return null;vals=shuffle(vals);
+  return MC('Find the mode of these values:',vals.join(' , '),m,sample(vals.filter(function(z){return z!==m}),3),
+    'The <b>mode</b> is the value that appears most often.','The value '+m+' appears 3 times, more than any other value, so the mode is <b>'+m+'</b>.',{k:'mode',vals:vals,out:String(m)},{small:1});
+},
+function missingMark(){
+  var n=one([4,5]),tgt=R(70,90),marks=[];for(var i=0;i<n-1;i++)marks.push(R(55,100));var need=tgt*n-marks.reduce(function(a,b){return a+b},0);if(need<30||need>100)return null;
+  return MC('Sarah took '+n+' tests, each with full marks of 100. Her marks in '+(n-1)+' tests are '+marks.join(', ')+'. What is the least mark she needs in the last test to get an average of '+tgt+'?','',need,[tgt,need+n,need-n,tgt*n],
+    'The total needed = average × number of tests. Then <b>subtract</b> the marks she already has.',
+    'Total needed = '+tgt+' × '+n+' = '+(tgt*n)+'. She has '+marks.reduce(function(a,b){return a+b},0)+', so she needs <b>'+need+'</b>.',{k:'missingMark',n:n,tgt:tgt,marks:marks,out:String(need)},{small:1,nonneg:1});
+},
+function combined(){
+  var n1=R(2,4),n2=R(2,6);if(n1===n2)return null;var m1=R(10,40),m2=R(10,40);if((n1*m1+n2*m2)%(n1+n2)!==0)return null;var ans=(n1*m1+n2*m2)/(n1+n2);
+  return MC('The mean of '+n1+' numbers is '+m1+' and the mean of another '+n2+' numbers is '+m2+'. What is the mean of all '+(n1+n2)+' numbers together?','',ans,[(m1+m2)/2,m1+m2,ans+1,ans-1],
+    'Mean × count = sum. Find the sum of each group, add the sums, then divide by the <b>total number</b> of values.',
+    'Sums: '+n1+' × '+m1+' = '+(n1*m1)+' and '+n2+' × '+m2+' = '+(n2*m2)+'. Mean = '+(n1*m1+n2*m2)+' ÷ '+(n1+n2)+' = <b>'+ans+'</b>.',{k:'combined',n1:n1,m1:m1,n2:n2,m2:m2,out:F(ans)},{small:1,nonneg:1});
+}];
+
+var COLS=['#4DABF7','#FFD43B','#69DB7C','#FF8787','#B197FC'];
+var L33=[
+function angleFromCount(){
+  var T0=one([20,24,30,36,40,45,60,72,90]),k=R(2,T0-3),deg=k*360/T0,sp=one(['football','swimming','basketball','tennis']);
+  return MC('In a survey of '+T0+' students, '+k+' chose '+sp+' as their favourite sport. What is the central angle of the '+sp+' sector in a pie chart?','',deg+'°',[fx(k/T0*100)+'°',(360-deg)+'°',k*10+'°',fx(360/T0)+'°'],
+    'Central angle = (number in the group ÷ total number) × 360°.',
+    '('+k+' ÷ '+T0+') × 360° = <b>'+deg+'°</b>.',{k:'angleCount',T:T0,n:k,out:deg+'°'},{small:1});
+},
+function percentToAngle(){
+  var p=one([5,10,15,20,25,30,35,40,45,50,60,75]),deg=p*3.6;
+  return MC('In a survey, '+p+'% of the people chose handball. What is the central angle of the handball sector in a pie chart?','',F(deg)+'°',[F(fx(p*10))+'°',F(fx(p))+'°',F(fx(360-deg))+'°',F(fx(deg/2))+'°'],
+    'The whole circle is 360° and stands for 100%. Central angle = (percentage ÷ 100) × 360°.',
+    fr(p,100)+' × 360° = <b>'+F(deg)+'°</b>.',{k:'pctAngle',p:p,out:F(deg)+'°'},{small:1});
+},
+function pieRead(){
+  var sets=[[40,25,20,15],[50,30,20],[45,25,20,10],[35,30,25,10]],ps=one(sets),names=sample(['Bus','Walk','Car','Bike','Metro'],ps.length),j=R(0,ps.length-1),secs=ps.map(function(p,i){return {n:names[i],deg:p*3.6,col:COLS[i]}});
+  return MC('The pie chart shows how students travel to school. What percentage of the students chose "'+names[j]+'"?','',ps[j]+'%',[fx(ps[j]*3.6)+'%',fx(ps[j]/2)+'%',(100-ps[j])+'%',ps[j]+10+'%'],
+    'The whole circle is 360° = 100%. Divide the sector\'s angle by 360° and multiply by 100%.',
+    '('+fx(ps[j]*3.6)+' ÷ 360) × 100% = <b>'+ps[j]+'%</b>.',{k:'pieRead',deg:ps[j]*3.6,out:ps[j]+'%'},{fig:pieSVG(secs)});
+},
+function missingPct(){
+  var ps=one([[15,25,45],[10,30,35],[20,25,40],[5,35,45]]),ans=100-ps.reduce(function(a,b){return a+b},0),nm=['Handball','Basketball','Football'];
+  return MC('A survey of favourite sports gave: '+nm.map(function(n,i){return n+' '+ps[i]+'%'}).join(', ')+' and Volleyball ?%. What is the percentage for volleyball?','',ans+'%',[ps[0]+'%',(ans+10)+'%',(ans-5)+'%',(100-ps[2])+'%'],
+    'All the percentages in a pie chart add up to <b>100%</b>. Subtract the known percentages from 100%.',
+    '100% − ('+ps.join('% + ')+'%) = <b>'+ans+'%</b>.',{k:'missPct',ps:ps,out:ans+'%'},{small:1});
+},
+function votes(){
+  var T0=one([20,24,30,36,40,45,60]),a=R(2,Math.floor(T0/2)-1),b=R(2,T0-a-2),c=T0-a-b;if(c<2)return null;var arr=[a,b,c],j=R(0,2),nm=['Khaled','Anas','Hamza'],deg=arr[j]*360/T0;
+  return MC('Three students got '+a+', '+b+' and '+c+' votes in an election. In a pie chart of the votes, what is the central angle for '+nm[j]+' ('+arr[j]+' votes)?','',deg+'°',[arr[j]+'°',fx(arr[j]/T0*100)+'°',(360-deg)+'°',fx(360/arr[j])+'°'],
+    'First find the <b>total number of votes</b>. Then central angle = (votes ÷ total) × 360°.',
+    'Total = '+a+' + '+b+' + '+c+' = '+T0+'. ('+arr[j]+' ÷ '+T0+') × 360° = <b>'+deg+'°</b>.',{k:'votes',T:T0,n:arr[j],out:deg+'°'},{small:1});
+}];
+
+// =====================================================================
+// UNIT 4 — Geometry and Measurement
+// =====================================================================
+var L41=[
+function angleType(){
+  var s=one(['zero','acute','right','obtuse','straight','reflex','acute','obtuse','reflex']),deg;
+  if(s==='zero')deg=0;else if(s==='acute')deg=R(1,17)*5;else if(s==='right')deg=90;else if(s==='obtuse')deg=R(19,35)*5;else if(s==='straight')deg=180;else deg=R(37,71)*5;
+  var name=s[0].toUpperCase()+s.slice(1)+' angle',all=['Zero angle','Acute angle','Right angle','Obtuse angle','Straight angle','Reflex angle'];
+  return MC('What type of angle has a measure of '+deg+'° ?','',name,sample(all.filter(function(z){return z!==name}),3),
+    'Compare with the special values: zero is 0°, <b>acute</b> is between 0° and 90°, <b>right</b> is 90°, <b>obtuse</b> is between 90° and 180°, <b>straight</b> is 180°, <b>reflex</b> is between 180° and 360°.',
+    deg+'° is a <b>'+name.toLowerCase()+'</b>.',{k:'angleType',deg:deg,out:name},{});
+},
+function compSupp(){
+  var comp=Math.random()<.5,t=R(10,80),ans=(comp?90:180)-t;if(!comp)t=R(20,170),ans=180-t;if(ans<=0)return null;
+  return MC('Find the '+(comp?'complement':'supplement')+' of an angle of '+t+'°.','',ans+'°',[(comp?180:90)-t,t+(comp?90:180),t,360-t].map(function(z){return z+'°'}).filter(function(z){return z!==ans+'°'}),
+    '<b>Complementary</b> angles add up to 90°, <b>supplementary</b> angles add up to 180°. Subtract the angle you are given from the right total.',
+    (comp?'90°':'180°')+' − '+t+'° = <b>'+ans+'°</b>.',{k:'compSupp',comp:comp,t:t,out:ans+'°'},{});
+},
+function reflex(){
+  var t=R(2,34)*5;
+  return MC('The measure of angle A is '+t+'°. What is the measure of the reflex angle A?','',(360-t)+'°',[(180-t)+'°',(90-t)+'°',(180+t)+'°',(360+t)+'°'],
+    'A full turn around the point is 360°, so the angle and its reflex angle add up to <b>360°</b>.',
+    '360° − '+t+'° = <b>'+(360-t)+'°</b>.',{k:'reflex',t:t,out:(360-t)+'°'},{});
+},
+function linearX(){
+  var tot=one([180,180,90]),x=R(8,30),a=R(1,6),c=R(1,6),b=R(-15,25),d=tot-(a+c)*x-b;if(d<-30||d>40||a*x+b<=0||c*x+d<=0)return null;
+  var A=alg([[a,'x'],[b,'']]),B=alg([[c,'x'],[d,'']]);
+  return MC('Two adjacent angles measure ('+A+')° and ('+B+')°. '+(tot===180?'Together they form a straight angle.':'Together they form a right angle (the outer sides are perpendicular).')+' Find the value of x.','',x,[tot-b-d,(tot-b-d)/(a+c+1),x+1,x-1],
+    'Write an equation: the two angles add up to '+tot+'°. Collect the x terms, collect the numbers, then divide.',
+    A+' + '+B+' = '+tot+' → '+alg([[a+c,'x'],[b+d,'']])+' = '+tot+' → x = <b>'+x+'</b>.',{k:'linearX',a:a,b:b,c:c,d:d,tot:tot,out:String(x)},{small:1});
+},
+function vertical(){
+  var t=R(2,17)*5,s=R(0,1);
+  return MC(s===0?'Two straight lines intersect. One angle measures '+t+'°. What is the measure of its vertically opposite angle?':'Two straight lines intersect. One angle measures '+t+'°. What is the measure of an angle <b>adjacent</b> to it?','',(s===0?t:180-t)+'°',[(s===0?180-t:t)+'°',(90-t)+'°',(360-t)+'°'],
+    s===0?'Vertically opposite angles are non-adjacent angles formed by two intersecting lines. What do you know about their measures?':'Adjacent angles on a straight line are supplementary: they add up to 180°.',
+    s===0?'Vertically opposite angles are equal: <b>'+t+'°</b>.':'180° − '+t+'° = <b>'+(180-t)+'°</b>.',{k:'vertical',t:t,s:s,out:(s===0?t:180-t)+'°'},{});
+},
+function bisector(){
+  var h=R(10,80),s=R(0,1);
+  return MC(s===0?'Ray OM bisects angle AOB, and angle AOB measures '+(2*h)+'°. Find the measure of angle AOM.':'Ray OM bisects angle AOB. The measure of angle AOM is '+h+'°. Find the measure of angle AOB.','',(s===0?h:2*h)+'°',[(s===0?2*h:h)+'°',(180-h)+'°',(s===0?h+10:2*h+10)+'°'],
+    'An <b>angle bisector</b> is a ray that divides an angle into two angles of <b>equal measure</b>.',
+    s===0?(2*h)+'° ÷ 2 = <b>'+h+'°</b>.':h+'° × 2 = <b>'+(2*h)+'°</b>.',{k:'bisector',h:h,s:s,out:(s===0?h:2*h)+'°'},{});
+}];
+
+var L42=[
+function pairRel(){
+  var rel=one(['corresponding','alternating interior','alternating exterior','interior on the same side']),t=R(3,17)*5,same=rel==='interior on the same side',ans=same?180-t:t;
+  var nm=one([['3','6'],['2','5'],['1','7'],['4','5']]);
+  return MC('Two parallel lines are cut by a transversal. Angles ∠'+nm[0]+' and ∠'+nm[1]+' are '+rel+' angles. If m(∠'+nm[0]+') = '+t+'°, find m(∠'+nm[1]+').','',ans+'°',[(same?t:180-t)+'°',(90-t>0?90-t:t+10)+'°',(360-t)+'°'],
+    'When a transversal cuts two parallel lines: corresponding angles are <b>equal</b>, alternating angles are <b>equal</b>, and interior angles on the same side of the transversal are <b>supplementary</b> (add up to 180°).',
+    same?'Same-side interior angles add up to 180°: 180° − '+t+'° = <b>'+ans+'°</b>.':'These angles are equal: <b>'+ans+'°</b>.',{k:'pairRel',rel:rel,t:t,out:ans+'°'},{});
+},
+function trueRule(){
+  var tr=['If a transversal cuts two parallel lines, corresponding angles are equal.','If a transversal cuts two parallel lines, alternating interior angles are equal.','If a transversal cuts two parallel lines, interior angles on the same side are supplementary.','When two lines are cut by a transversal, there are 8 angles: 4 interior and 4 exterior.'],
+    fa=['If a transversal cuts two parallel lines, corresponding angles are supplementary.','If a transversal cuts two parallel lines, alternating interior angles are supplementary.','If a transversal cuts two parallel lines, interior angles on the same side are equal.','A transversal cuts two lines at 4 points.','Interior angles lie outside the two lines.'],
+    ans=one(tr);
+  return MC('Which statement is true?','',ans,sample(fa,3),'Think of a "Z" shape (alternating angles), an "F" shape (corresponding angles) and a "C" shape (interior angles on the same side).',
+    'This is the correct property: <b>'+ans+'</b>',null,{small:1});
+},
+function parallelX(){
+  if(Math.random()<.5){var x=R(10,30),a=R(2,6),b=R(5,25),kn=180-(a*x+b);if(kn<20||kn>160)return null;
+    return MC('AB ∥ DC and AD is a transversal. The interior angles on the same side measure ('+alg([[a,'x'],[b,'']])+')° and '+kn+'°. Find the value of x.','',x,[(180-kn-b)/ (a+1),180-kn-b,x+2,x-2],
+      'Interior angles on the same side of the transversal are <b>supplementary</b>: write (angle) + (angle) = 180°, then solve.',
+      alg([[a,'x'],[b,'']])+' + '+kn+' = 180 → '+a+'x = '+(180-kn-b)+' → x = <b>'+x+'</b>.',{k:'parX1',a:a,b:b,kn:kn,out:String(x)},{small:1})}
+  var x2=R(4,20),a2=R(3,9),c2=R(1,a2-1),b2=R(5,20),d2=(a2-c2)*x2+b2;if(a2*x2+b2>175)return null;
+  return MC('Two parallel lines are cut by a transversal. Two alternating angles measure ('+alg([[a2,'x'],[b2,'']])+')° and ('+alg([[c2,'x'],[d2,'']])+')°. Find the value of x.','',x2,[x2+1,x2-1,(d2+b2)/(a2+c2),d2-b2],
+    'Alternating angles are <b>equal</b>. Write the two expressions equal to each other, move the x terms to one side and the numbers to the other.',
+    alg([[a2,'x'],[b2,'']])+' = '+alg([[c2,'x'],[d2,'']])+' → '+(a2-c2)+'x = '+(d2-b2)+' → x = <b>'+x2+'</b>.',{k:'parX2',a:a2,b:b2,c:c2,d:d2,out:String(x2)},{small:1});
+}];
+
+var L43=[
+function thirdAngle(){
+  var a=R(2,12)*5,b=R(2,12)*5;if(a+b>=170)return null;var ans=180-a-b;
+  return MC('Two angles of a triangle measure '+a+'° and '+b+'°. Find the third angle.','',ans+'°',[(360-a-b)+'°',(90-a-b>0?90-a-b:a+b)+'°',(a+b)+'°',(ans+10)+'°'],
+    'The sum of the interior angles of any triangle is <b>180°</b>. Add the two known angles and subtract from 180°.',
+    '180° − ('+a+'° + '+b+'°) = <b>'+ans+'°</b>.',{k:'third',a:a,b:b,out:ans+'°'},{});
+},
+function ratioAngles(){
+  var S=one([6,9,10,12,15,18,20]),m=[1,1,1],tries=0;while(tries++<50){m=[R(1,6),R(1,8),R(1,9)];if(m[0]+m[1]+m[2]===S&&m[0]!==m[1]&&m[1]!==m[2]&&m[0]!==m[2])break;m=null}if(!m)return null;
+  var a=180/S,big=Math.max.apply(null,m),ask=Math.random()<.5;
+  return MC(ask?'The angles of a triangle measure '+m.map(function(z){return z===1?'a':z+'a'}).join(', ')+' degrees. Find the value of a.':'The angles of a triangle measure '+m.map(function(z){return z===1?'a':z+'a'}).join(', ')+' degrees. Find the measure of the largest angle.','',ask?a:big*a,ask?[big*a,180/big,S,a+10]:[a,180/big,180-a,big*a+10],
+    'The three angles add up to 180°. Add the coefficients of a, then divide 180 by that number.',
+    m.join('a + ')+'a = 180 → '+S+'a = 180 → a = '+a+(ask?'':'. The largest angle is '+big+' × '+a+' = ')+'<b>'+(ask?a:big*a)+'</b>.',{k:'ratioAng',m:m,ask:ask,out:String(ask?a:big*a)},{nonneg:1});
+},
+function exterior(){
+  var s=R(0,1),a=R(2,16)*5,c=R(2,16)*5;if(a+c>=175)return null;var e=a+c;
+  if(s===0)return MC('In triangle ABC, side AB is extended to D. If m(∠A) = '+a+'° and m(∠C) = '+c+'°, find the exterior angle ∠CBD.','',e+'°',[(180-e)+'°',(360-e)+'°',Math.abs(a-c)+'°',(e+10)+'°'],
+    'The exterior angle of a triangle equals the sum of the <b>two non-adjacent interior angles</b> (the ones that are not next to it).',
+    a+'° + '+c+'° = <b>'+e+'°</b>.',{k:'ext0',a:a,c:c,out:e+'°'},{small:1});
+  return MC('In triangle ABC, side AB is extended to D. The exterior angle ∠CBD measures '+e+'° and m(∠A) = '+a+'°. Find m(∠C).','',c+'°',[(180-e)+'°',(180-a)+'°',(e+a)+'°',(180-e-a>0?180-e-a:e-10)+'°'],
+    'Exterior angle = sum of the two non-adjacent interior angles. So subtract the angle you know from the exterior angle.',
+    e+'° − '+a+'° = <b>'+c+'°</b>.',{k:'ext1',a:a,e:e,out:c+'°'},{small:1});
+},
+function inequality(){
+  var yes=Math.random()<.5,x=R(3,12),y=R(3,12),z;if(yes)z=R(Math.abs(x-y)+1,x+y-1);else z=x+y+R(0,4);if(z<=0)return null;
+  var ok=(x+y>z)&&(x+z>y)&&(y+z>x);
+  return MC('Can a triangle have sides of lengths '+shuffle([x,y,z]).join(' cm, ')+' cm?','',ok?'Yes':'No',[ok?'No':'Yes'],
+    'In a triangle, the sum of any two sides must be <b>greater than</b> the third side. Add the two shorter sides and compare with the longest side.',
+    'The two shorter sides add up to '+(x+y+z-Math.max(x,y,z))+' and the longest side is '+Math.max(x,y,z)+(ok?', so a triangle is possible.':', which is not greater, so no triangle is possible.'),{k:'triIneq',s:[x,y,z],out:ok?'Yes':'No'},{two:1});
+},
+function thirdSide(){
+  var a=R(3,9),b=R(a+2,13),ok=sample((function(){var r=[];for(var i=b-a+1;i<a+b;i++)r.push(i);return r})(),1)[0],bad=[b-a-1,b-a,a+b,a+b+1,a+b+3].filter(function(z){return z>0});
+  if(bad.length<3)return null;
+  return MC('Two sides of a triangle are '+a+' cm and '+b+' cm. Which length could the third side be?','',ok+' cm',sample(bad,3).map(function(z){return z+' cm'}),
+    'The sum of any two sides must be greater than the third. Test each choice: does it make all three sums bigger than the remaining side?',
+    'The third side must be less than '+a+' + '+b+' = '+(a+b)+' and more than '+b+' − '+a+' = '+(b-a)+'. So <b>'+ok+' cm</b> works.',{k:'thirdSide',a:a,b:b,out:ok+' cm',opts:null},{});
+}];
+
+var L44=[
+function missingQuad(){
+  var a=R(6,16)*5,b=R(6,16)*5,c=R(6,16)*5,ans=360-a-b-c;if(ans<20||ans>190)return null;
+  return MC('Three angles of a quadrilateral measure '+a+'°, '+b+'° and '+c+'°. Find the fourth angle.','',ans+'°',[(180-a-b-c>0?180-a-b-c:a+b),(ans+20),(ans-20),(a+b+c)].map(function(z){return z+'°'}),
+    'The sum of the interior angles of <b>any quadrilateral</b> is 360° (it splits into two triangles).',
+    '360° − ('+a+'° + '+b+'° + '+c+'°) = <b>'+ans+'°</b>.',{k:'missQuad',a:a,b:b,c:c,out:ans+'°'},{});
+},
+function quadX(){
+  var x=R(20,60),a1=R(1,4),a2=R(1,4),b1=R(-10,10),b2=R(-10,10),c1=R(70,130),c2=360-(a1+a2)*x-b1-b2-c1;if(c2<40||c2>150||a1*x+b1<30||a2*x+b2<30||a1*x+b1>170||a2*x+b2>170)return null;
+  var angs=[alg([[a1,'x'],[b1,'']]),alg([[a2,'x'],[b2,'']]),c1,c2];
+  return MC('The angles of a quadrilateral are ('+angs[0]+')°, ('+angs[1]+')°, '+c1+'° and '+c2+'°. Find the value of x.','',x,[x+1,x-1,360-c1-c2-b1-b2,(360-c1-c2)/(a1+a2)],
+    'The four angles add up to 360°. Write the equation, collect the x terms and the numbers, then solve.',
+    alg([[a1+a2,'x'],[b1+b2,'']])+' + '+(c1+c2)+' = 360 → '+(a1+a2)+'x = '+(360-c1-c2-b1-b2)+' → x = <b>'+x+'</b>.',{k:'quadX',a1:a1,a2:a2,b1:b1,b2:b2,c1:c1,c2:c2,out:String(x)},{small:1});
+},
+function parallelogram(){
+  var t=R(2,16)*5,ask=one(['B','C','D']),ans=ask==='C'?t:180-t,o=['B','C','D'];if(t===90)return null;
+  return MC('ABCD is a parallelogram and m(∠A) = '+t+'°. Find m(∠'+ask+').','',ans+'°',[(ask==='C'?180-t:t)+'°',(90-t>0?90-t:t+20)+'°',(360-t)+'°'],
+    'In a parallelogram, <b>opposite</b> angles are equal and <b>consecutive</b> angles (next to each other) are supplementary (add up to 180°). ∠A is opposite ∠C and next to ∠B and ∠D.',
+    ask==='C'?'∠C is opposite ∠A, so they are equal: <b>'+t+'°</b>.':'∠'+ask+' is next to ∠A: 180° − '+t+'° = <b>'+ans+'°</b>.',{k:'para',t:t,ask:ask,out:ans+'°'},{});
+},
+function diagonals(){
+  var s=R(0,2),h=R(2,14);
+  if(s===0)return MC('The diagonals of parallelogram ABCD meet at M. If AM = '+h+' cm, find AC.','',(2*h)+' cm',[h+' cm',(h*3)+' cm',(h+2)+' cm',(h*4)+' cm'],
+    'In a parallelogram the diagonals <b>bisect each other</b>, which means M is the midpoint of both diagonals.',
+    'AC = 2 × AM = 2 × '+h+' = <b>'+(2*h)+' cm</b>.',{k:'diag0',h:h,out:(2*h)+' cm'},{});
+  if(s===1)return MC('The diagonals of parallelogram ABCD meet at M. If BD = '+(2*h)+' cm, find BM.','',h+' cm',[(2*h)+' cm',(4*h)+' cm',(h+2)+' cm',(h*3)+' cm'],
+    'In a parallelogram the diagonals <b>bisect each other</b>, so M is the midpoint of BD.',
+    'BM = '+(2*h)+' ÷ 2 = <b>'+h+' cm</b>.',{k:'diag1',h:h,out:h+' cm'},{});
+  return MC('ABCD is a rectangle and AC = '+(2*h)+' cm. Find the length of the other diagonal BD.','',(2*h)+' cm',[h+' cm',(4*h)+' cm',(2*h+2)+' cm',(2*h-2)+' cm'],
+    'A rectangle has all the properties of a parallelogram, plus its diagonals are <b>equal in length</b>.',
+    'The diagonals of a rectangle are equal, so BD = <b>'+(2*h)+' cm</b>.',{k:'diag2',h:h,out:(2*h)+' cm'},{});
+},
+function special(){
+  var bank=[['A quadrilateral that has only two parallel sides','Trapezium'],['A parallelogram that has one right angle','Rectangle'],['A parallelogram in which two adjacent sides are equal','Rhombus'],['A parallelogram with one right angle and two equal adjacent sides','Square'],
+    ['Its diagonals are perpendicular, and all four sides are equal, but its angles are not right angles','Rhombus'],['All its angles are right angles and its opposite sides are equal, but its adjacent sides are not equal','Rectangle']],it=one(bank),names=['Trapezium','Parallelogram','Rectangle','Rhombus','Square'];
+  return MC('Which quadrilateral is this?  '+it[0]+'.','',it[1],sample(names.filter(function(z){return z!==it[1]&&z!=='Parallelogram'}),3),
+    'Recall the definitions: a <b>trapezium</b> has only two parallel sides; a <b>rectangle</b> has a right angle; a <b>rhombus</b> has equal adjacent sides; a <b>square</b> has both.',
+    'This describes a <b>'+it[1].toLowerCase()+'</b>.',null,{small:1});
+}];
+
+var L45=[
+function polySum(){
+  var n=one([4,5,6,7,8,9,10]),nm={4:'a quadrilateral',5:'a pentagon',6:'a hexagon',7:'a heptagon',10:'a decagon'},ans=(n-2)*180,who=nm[n]||'a polygon with '+n+' sides';
+  return MC('Find the sum of the measures of the interior angles of '+who+'.','',F(ans)+'°',[n*180,(n-1)*180,(n-3)*180,360].map(function(z){return F(z)+'°'}),
+    'Draw all the diagonals from one vertex: the polygon splits into <b>(n − 2) triangles</b>, and each triangle has an angle sum of 180°.',
+    (n-2)+' triangles × 180° = <b>'+F(ans)+'°</b>.',{k:'polySum',n:n,out:F(ans)+'°'},{});
+},
+function triangles(){
+  var n=one([4,5,6,7,8,10,12]);
+  return MC('How many triangles are formed when all possible diagonals are drawn from one vertex of a polygon with '+n+' sides?','',n-2,[n,n-1,n-3,n+1],
+    'Try it on a pentagon (5 sides): the diagonals from one vertex make 3 triangles. Find the pattern between the number of sides and the number of triangles.',
+    'The number of triangles is the number of sides minus 2: '+n+' − 2 = <b>'+(n-2)+'</b>.',{k:'triCount',n:n,out:String(n-2)},{nonneg:1});
+},
+function regularAngle(){
+  var n=one([3,4,5,6,8,9,10,12]),ans=(n-2)*180/n,nm={3:'an equilateral triangle',4:'a square',5:'a regular pentagon',6:'a regular hexagon'},who=nm[n]||'a regular polygon with '+n+' sides';
+  return MC('Find the measure of each interior angle of '+who+'.','',F(ans)+'°',[(180-ans)+'°',(n-2)*180+'°',360/n+'°',(ans+10)+'°'].map(function(z){return z}),
+    'All the angles of a regular polygon are equal. Find the <b>sum</b> of the interior angles first, then divide by the <b>number of angles</b>.',
+    '(('+n+' − 2) × 180°) ÷ '+n+' = <b>'+F(ans)+'°</b>.',{k:'regAngle',n:n,out:F(ans)+'°'},{});
+},
+function polyX(){
+  var n=one([5,5,6]),S=(n-2)*180,x=R(30,60),as=[],bs=[],tries=0;
+  while(tries++<100){as=[];bs=[];var sa=0,sb=0;for(var i=0;i<n;i++){as.push(R(1,4));sa+=as[i]}for(i=0;i<n-1;i++){bs.push(R(-12,12));sb+=bs[i]}var last=S-sa*x-sb;if(last>=-25&&last<=25){bs.push(last);break}bs=null}
+  if(!bs)return null;var angs=as.map(function(a,i){return alg([[a,'x'],[bs[i],'']])});if(as.some(function(a,i){return a*x+bs[i]<20||a*x+bs[i]>175}))return null;
+  var sa2=as.reduce(function(a,b){return a+b},0),sb2=bs.reduce(function(a,b){return a+b},0);
+  return MC('The interior angles of a '+(n===5?'pentagon':'hexagon')+' measure '+angs.map(function(a){return '('+a+')°'}).join(', ')+'. Find the value of x.','',x,[x+1,x-1,(S+sb2)/sa2+1,(S-sb2)],
+    'The interior angles of a '+(n===5?'pentagon':'hexagon')+' add up to '+F(S)+'°. Write the equation, collect the x terms and the numbers, then solve.',
+    alg([[sa2,'x'],[sb2,'']])+' = '+S+' → '+sa2+'x = '+(S-sb2)+' → x = <b>'+x+'</b>.',{k:'polyX',n:n,as:as,bs:bs,out:String(x)},{small:1});
+},
+function regular(){
+  var yes=['A square','An equilateral triangle','A regular pentagon','A regular hexagon'],no=['A rectangle (not a square)','A rhombus (not a square)','A scalene triangle','A trapezium','A parallelogram (not a rhombus)'],ans=one(yes);
+  return MC('Which of these is a regular polygon?','',ans,sample(no,3),
+    'A <b>regular</b> polygon needs <b>both</b>: all its sides equal in length and all its interior angles equal in measure.',
+    '<b>'+ans+'</b> has all sides equal and all angles equal.',null,{small:1});
+}];
+
+var L46=[
+function quadrant(){
+  var x=R(1,8)*one([1,-1]),y=R(1,8)*one([1,-1]),q=x>0&&y>0?'1st quadrant':x<0&&y>0?'2nd quadrant':x<0&&y<0?'3rd quadrant':'4th quadrant';
+  return MC('In which quadrant is the point ('+F(x)+' , '+F(y)+') located?','',q,['1st quadrant','2nd quadrant','3rd quadrant','4th quadrant'].filter(function(z){return z!==q}),
+    'Look at the signs: 1st quadrant (+ , +), 2nd quadrant (− , +), 3rd quadrant (− , −), 4th quadrant (+ , −).',
+    'x is '+(x>0?'positive':'negative')+' and y is '+(y>0?'positive':'negative')+', so the point is in the <b>'+q+'</b>.',{k:'quadrant',x:x,y:y,out:q},{max:4});
+},
+function readPoint(){
+  var x=R(-5,5),y=R(-5,5);if(!x&&!y)return null;var ans='('+F(x)+' , '+F(y)+')',w=['('+F(y)+' , '+F(x)+')','('+F(-x)+' , '+F(y)+')','('+F(x)+' , '+F(-y)+')','('+F(-x)+' , '+F(-y)+')'];
+  return MC('What are the coordinates of the point P?','',ans,w,
+    'Read the <b>x-coordinate first</b> (how far right or left of the origin), then the y-coordinate (how far up or down).',
+    'P is '+Math.abs(x)+' unit'+(Math.abs(x)===1?'':'s')+' '+(x>=0?'right':'left')+' and '+Math.abs(y)+' unit'+(Math.abs(y)===1?'':'s')+' '+(y>=0?'up':'down')+', so P = <b>'+ans+'</b>.',{k:'readPoint',x:x,y:y,out:ans},{fig:planeSVG([{x:x,y:y,l:'P'}])});
+},
+function projection(){
+  var x=R(1,8)*one([1,-1]),y=R(1,8)*one([1,-1]),onX=Math.random()<.5,ans=onX?'('+F(x)+' , 0)':'(0 , '+F(y)+')';
+  return MC('Find the projection of the point A('+F(x)+' , '+F(y)+') on the '+(onX?'x-axis':'y-axis')+'.','',ans,[onX?'(0 , '+F(y)+')':'('+F(x)+' , 0)','('+F(y)+' , 0)','(0 , '+F(x)+')','('+F(x)+' , '+F(y)+')'],
+    'Draw a line from the point <b>perpendicular to the axis</b>. The projection is where it meets the axis; a point on the x-axis has y = 0, a point on the y-axis has x = 0.',
+    'The projection on the '+(onX?'x-axis keeps x and makes y = 0':'y-axis keeps y and makes x = 0')+': <b>'+ans+'</b>.',{k:'projPt',x:x,y:y,onX:onX,out:ans},{});
+},
+function projLength(){
+  var x1=R(-6,6),x2=R(-6,6),y1=R(-6,6),y2=R(-6,6);if(x1===x2||y1===y2)return null;var onX=Math.random()<.5,ans=onX?Math.abs(x1-x2):Math.abs(y1-y2);
+  var w=[onX?Math.abs(y1-y2):Math.abs(x1-x2),onX?Math.abs(x1+x2):Math.abs(y1+y2),ans+1,ans-1,Math.abs(x1)+Math.abs(x2)];
+  return MC('A('+F(x1)+' , '+F(y1)+') and B('+F(x2)+' , '+F(y2)+'). What is the length of the projection of AB on the '+(onX?'x-axis':'y-axis')+'?','',ans,w,
+    'The projection of AB on the '+(onX?'x-axis':'y-axis')+' joins the projections of A and B. Find the distance between their '+(onX?'<b>x-coordinates</b>':'<b>y-coordinates</b>')+' (subtract, then ignore the sign).',
+    'The distance between '+F(onX?x1:y1)+' and '+F(onX?x2:y2)+' on the axis is <b>'+ans+'</b> units.',{k:'projLen',x1:x1,y1:y1,x2:x2,y2:y2,onX:onX,out:String(ans)},{nonneg:1});
+},
+function midpoint(){
+  var x1=R(-8,8),y1=R(-8,8),x2=R(-8,8),y2=R(-8,8);if(x1===x2&&y1===y2)return null;var mx=(x1+x2)/2,my=(y1+y2)/2,ans='('+F(mx)+' , '+F(my)+')';
+  return MC('Find the coordinates of the midpoint of AB, where A = ('+F(x1)+' , '+F(y1)+') and B = ('+F(x2)+' , '+F(y2)+').','',ans,['('+F(x1+x2)+' , '+F(y1+y2)+')','('+F((x2-x1)/2)+' , '+F((y2-y1)/2)+')','('+F(my)+' , '+F(mx)+')','('+F(mx)+' , '+F((y1-y2)/2)+')'],
+    'The midpoint is in the middle: add the two x-coordinates and <b>divide by 2</b>, then do the same for the y-coordinates.',
+    '(('+F(x1)+' + '+P(x2)+') ÷ 2 , ('+F(y1)+' + '+P(y2)+') ÷ 2) = <b>'+ans+'</b>.',{k:'midpoint',x1:x1,y1:y1,x2:x2,y2:y2,out:ans},{small:1});
+},
+function endpoint(){
+  var xa=R(-8,8),ya=R(-8,8),xm=R(-6,6),ym=R(-6,6),xb=2*xm-xa,yb=2*ym-ya;if(xa===xm&&ya===ym)return null;var ans='('+F(xb)+' , '+F(yb)+')';
+  return MC('M('+F(xm)+' , '+F(ym)+') is the midpoint of AB and A = ('+F(xa)+' , '+F(ya)+'). Find the coordinates of B.','',ans,['('+F(xm-xa)+' , '+F(ym-ya)+')','('+F(xm+xa)+' , '+F(ym+ya)+')','('+F(xb)+' , '+F(-yb)+')','('+F(yb)+' , '+F(xb)+')'],
+    'M is the average of A and B: (x<sub>A</sub> + x<sub>B</sub>) ÷ 2 = x<sub>M</sub>, and the same for y. Put in the numbers and solve for the unknown coordinates.',
+    '('+F(xa)+' + x) ÷ 2 = '+F(xm)+' → x = '+F(xb)+'; ('+F(ya)+' + y) ÷ 2 = '+F(ym)+' → y = '+F(yb)+'. So B = <b>'+ans+'</b>.',{k:'endpoint',xa:xa,ya:ya,xm:xm,ym:ym,out:ans},{small:1});
+},
+function axisPoint(){
+  var k=R(1,6)*one([1,-1]),a=R(2,5),c=R(2,5),onY=Math.random()<.5,b=onY?-a*k:R(-6,6),d=onY?R(-6,6):-c*k;
+  return MC('If the point A('+alg([[a,'k'],[b,'']])+' , '+alg([[c,'k'],[d,'']])+') lies on the '+(onY?'y-axis':'x-axis')+', find the value of k.','',k,[-k,k+1,k-1,(onY?b:d)/(onY?a:c)].filter(function(z){return isFinite(z)}),
+    'A point on the <b>'+(onY?'y-axis':'x-axis')+'</b> has its '+(onY?'x-coordinate':'y-coordinate')+' equal to <b>0</b>. Put that coordinate equal to 0 and solve.',
+    alg([[onY?a:c,'k'],[onY?b:d,'']])+' = 0 → k = <b>'+F(k)+'</b>.',{k:'axisPoint',a:a,b:b,c:c,d:d,onY:onY,out:F(k)},{small:1});
+}];
+
+// ---------- units & lessons ----------
+var UNIT_INFO={1:{title:'Numbers and Their Operations',color:'#1E9AA8',desc:'Proportion, ratio applications, sets, integers and rational numbers'},
+  2:{title:'Algebra',color:'#96458A',desc:'Expressions, formulas and linear equations'},
+  3:{title:'Statistics',color:'#2E9E48',desc:'Organizing data, the arithmetic mean and pie charts'},
+  4:{title:'Geometry & Measurement',color:'#2573A7',desc:'Angles, parallel lines, triangles, quadrilaterals, polygons and coordinates'}};
+var UNITS=[
+  {id:'1-1',unit:1,title:'Proportion',desc:'Cross multiplication · missing term · proportional or not',sym:'a:b',gens:L11},
+  {id:'1-2',unit:1,title:'Applications of Ratio and Proportion',desc:'Scale drawings · proportional division · discount & tax',sym:'1:n',gens:L12},
+  {id:'1-3',unit:1,title:'Sets and Their Operations',desc:'Listing sets · ∈ and ⊂ · union and intersection',sym:'{ }',gens:L13},
+  {id:'1-4',unit:1,title:'Operations on Integers',desc:'Add, subtract, multiply and divide integers · properties',sym:'±',gens:L14},
+  {id:'1-5',unit:1,title:'Operations on Rational Numbers',desc:'Fractions · percentages · decimals · inverses',sym:'a/b',gens:L15},
+  {id:'2-1',unit:2,title:'Mathematical Expressions and Formulas',desc:'Terms · like terms · simplifying · formulas',sym:'x',gens:L21},
+  {id:'2-2',unit:2,title:'Linear Equations',desc:'Forming and solving equations · substitution set',sym:'=',gens:L22},
+  {id:'3-1',unit:3,title:'Organizing Data',desc:'Frequency tables · reading and counting data',sym:'f',gens:L31},
+  {id:'3-2',unit:3,title:'Arithmetic Mean',desc:'Mean · median · mode · frequency tables',sym:'avg',gens:L32},
+  {id:'3-3',unit:3,title:'Pie Charts',desc:'Central angles · percentages · reading a pie chart',sym:'%',gens:L33},
+  {id:'4-1',unit:4,title:'Types of Angles and Relations between Angles',desc:'Angle types · complementary · supplementary · vertical',sym:'∠',gens:L41},
+  {id:'4-2',unit:4,title:'Parallelism',desc:'Transversal · corresponding · alternating · interior angles',sym:'∥',gens:L42},
+  {id:'4-3',unit:4,title:'Triangle',desc:'Angle sum · exterior angle · triangle inequality',sym:'△',gens:L43},
+  {id:'4-4',unit:4,title:'Quadrilaterals',desc:'Angle sum 360° · parallelogram · special quadrilaterals',sym:'□',gens:L44},
+  {id:'4-5',unit:4,title:'Polygons',desc:'Angle sum of a polygon · regular polygons',sym:'n-gon',gens:L45},
+  {id:'4-6',unit:4,title:'Coordinates',desc:'Quadrants · projections · midpoint of a segment',sym:'(x,y)',gens:L46}
+];
+var REVIEW={id:'★',unit:0,title:'Big Review',desc:'Questions from every lesson in the book',sym:'★',color:'#F08C00',gens:null};
+var PER_ROUND=10;
+function colorOf(u){return u.unit?UNIT_INFO[u.unit].color:u.color}
+
+// ---------- sounds ----------
+var AC=null;
+function tone(freqs,dur){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;freqs.forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*dur);g.gain.exponentialRampToValueAtTime(.18,t+i*dur+.02);g.gain.exponentialRampToValueAtTime(.0001,t+(i+1)*dur);o.connect(g);g.connect(AC.destination);o.start(t+i*dur);o.stop(t+(i+1)*dur+.05)})}catch(e){}}
+function good(){tone([660,880],.12)}function bad(){tone([220],.22)}
+
+// ---------- game ----------
+var st={screen:'start',unit:null,qs:[],i:0,tries:0,solved:false,score:0};
+function genQ(g){var q=null,n=0;while(!q&&n<40){try{q=g();if(q&&(q.opts.length<2||q.opts.indexOf(q.a)<0||/undefined|NaN|Infinity/.test(q.t+q.big+q.opts.join('')+q.hint+q.why)))q=null}catch(e){q=null}n++}return q}
+function makeRound(u){
+  var qs=[],seen={},guard=0;
+  function push(g,unit){var q=null,t=0;while(t++<12){q=genQ(g);if(q&&!seen[plain(q.t+q.big)])break;q=null}if(q){seen[plain(q.t+q.big)]=1;q.unit=unit;q.gen=g.name;qs.push(q)}}
+  if(u.gens){var order=[];while(order.length<PER_ROUND+4)order=order.concat(shuffle(u.gens));order.slice(0,PER_ROUND+4).forEach(function(g){if(qs.length<PER_ROUND)push(g,u)})}
+  else{var ls=shuffle(UNITS);while(qs.length<PER_ROUND&&guard++<60){var l=ls[guard%ls.length];push(one(l.gens),l)}}
+  return qs;
+}
+function begin(u){st={screen:'play',unit:u,qs:makeRound(u),i:0,tries:0,solved:false,score:0};render();window.scrollTo(0,0)}
+function pick(idx,el){
+  var q=st.qs[st.i];if(st.solved)return;var o=q.opts[idx];
+  if(o===q.a){st.solved=true;if(st.tries===0)st.score++;good()}else{st.tries++;el.classList.add('wrong');el.disabled=true;bad()}
+  renderFeedback();
+}
+function next(){if(st.i+1>=st.qs.length){st.screen='end';render();return}st.i++;st.tries=0;st.solved=false;render();window.scrollTo(0,0)}
+function render(){
+  var app=document.getElementById('app'),h='';
+  if(st.screen==='start'){
+    h+='<h1>Pick a lesson and let\'s play!</h1><p class="sub">New questions every round · '+PER_ROUND+' questions · from the Mathematics, First Preparatory — First Term book</p>';
+    for(var un=1;un<=4;un++){var ui=UNIT_INFO[un];
+      h+='<h2><span class="ub" style="background:'+ui.color+'">Unit '+un+'</span>'+ui.title+'</h2><div class="sub" style="margin:0 0 6px;font-size:15px">'+ui.desc+'</div><div class="units">';
+      UNITS.forEach(function(u,i){if(u.unit!==un)return;h+='<button class="card" data-u="'+i+'"><div class="band" style="background:'+ui.color+'"><span class="sym">'+u.sym+'</span><span class="t">Lesson '+u.id+'</span></div><div class="cbody"><div class="ctitle">'+u.title+'</div><div class="cdesc">'+u.desc+'</div></div></button>'});
+      h+='</div>'}
+    h+='<div class="review"><h2>Mixed practice</h2><div class="units" style="grid-template-columns:minmax(0,420px)"><button class="card" data-u="-1"><div class="band" style="background:'+REVIEW.color+'"><span class="sym">★</span><span class="t">All units</span></div><div class="cbody"><div class="ctitle">Big Review</div><div class="cdesc">'+REVIEW.desc+'</div></div></button></div></div>';
+    app.innerHTML=h;
+    app.querySelectorAll('.card').forEach(function(b){b.onclick=function(){var i=+b.dataset.u;begin(i<0?REVIEW:UNITS[i])}});
+    return;
+  }
+  if(st.screen==='end'){
+    var n=st.qs.length,s=st.score,ratio=s/n,stars=ratio>=.9?3:ratio>=.6?2:ratio>=.3?1:0;
+    h='<div class="end pop"><h1>'+(stars===3?'Amazing!':stars===2?'Great work!':stars===1?'Good try!':'Keep practicing!')+'</h1><div class="stars">'+'★★★'.slice(0,stars)+'<span style="color:#E2DEFA">'+'★★★'.slice(0,3-stars)+'</span></div><p class="sub" style="font-size:22px">You got <b>'+s+' of '+n+'</b> right on the first try.</p><div class="endbtns"><button class="go" id="again">Play again</button><button class="ghost" id="home">Choose a lesson</button></div></div>';
+    app.innerHTML=h;document.getElementById('again').onclick=function(){begin(st.unit)};document.getElementById('home').onclick=function(){st.screen='start';render()};return;
+  }
+  var q=st.qs[st.i],u=q.unit||st.unit;
+  h+='<div class="top"><button class="pill" id="home">← Lessons</button><div class="dots">';
+  st.qs.forEach(function(_,k){h+='<span class="dot'+(k<st.i?' done':k===st.i?' cur':'')+'"></span>'});
+  h+='</div><div class="score">★ '+st.score+'</div></div>';
+  h+='<div class="qcard pop"><span class="tag" style="background:'+colorOf(u)+'">Lesson '+u.id+' · '+u.title+'</span><p class="qt">'+q.t+'</p>';
+  if(q.fig)h+=q.fig;
+  if(q.big)h+='<div class="big'+(q.small?' small':'')+'">'+q.big+'</div>';
+  var maxLen=0;q.opts.forEach(function(o){maxLen=Math.max(maxLen,plain(o).length)});
+  var cls=maxLen>34?' c1':(q.opts.length===3&&maxLen<=9?' c3':'');
+  h+='<div class="opts'+cls+'">';
+  q.opts.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'">'+o+'</button>'});
+  h+='</div><div id="fb"></div></div>';
+  app.innerHTML=h;
+  document.getElementById('home').onclick=function(){st.screen='start';render()};
+  app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){pick(+b.dataset.i,b)}});
+}
+function renderFeedback(){
+  var q=st.qs[st.i],fb=document.getElementById('fb'),h='';
+  if(st.solved){
+    var right=q.opts.indexOf(q.a);
+    document.querySelectorAll('.opt').forEach(function(b,i){b.disabled=true;if(i===right)b.classList.add('right')});
+    h='<div class="feedback"><div class="msg ok">'+(st.tries===0?'Correct! ★':'Correct!')+'</div><button class="go" id="next">'+(st.i+1>=st.qs.length?'See score':'Next →')+'</button></div><div class="hint why">✔ '+q.why+'</div>';
+  }else{
+    h='<div class="feedback"><div class="msg no">Not quite. Try again!</div></div><div class="hint">💡 '+q.hint+'</div>';
+  }
+  fb.innerHTML=h;
+  var nb=document.getElementById('next');if(nb){nb.onclick=next;nb.focus()}
+}
+render();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0&&document.querySelector('link[rel=manifest]')){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')})}
+</script>
+</body>
+</html>
